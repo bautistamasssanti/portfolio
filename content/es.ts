@@ -196,13 +196,14 @@ export const es: Content = {
     items: [
       {
         title: '¿Y si la Fórmula 1 repartiera otros puntos?',
-        detail: 'Campeonatos recalculados con tres sistemas de puntaje en Power BI, con el Senna contra Prost de 1988 como caso.',
+        detail: 'Campeonatos recalculados con tres sistemas de puntaje en Power BI, con el Senna contra Prost de 1988 como caso. En grupo con Marcos Lambertini.',
         date: '2024',
       },
       {
         title: 'Encuesta Nacional de Uso del Tiempo',
-        detail: 'De los jóvenes que no estudiaron ni trabajaron en un empleo el día relevado, 8 de cada 10 hicieron trabajo no pago, sobre todo en su casa. Con Python y pandas.',
+        detail: 'De los jóvenes que no estudiaron ni trabajaron en un empleo el día relevado, 8 de cada 10 hicieron trabajo no pago, sobre todo en su casa. Con Python y pandas, en grupo con Marcos Lambertini.',
         date: '2024',
+        link: { label: 'Ver presentación (PDF)', href: '/slides/uso-del-tiempo.pdf' },
       },
     ],
   },

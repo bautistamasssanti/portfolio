@@ -12,4 +12,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const ConLink: Story = { name: 'Con link' };
+export const ConPresentacion: Story = { name: 'Con presentación', args: { entry: es.data.items[1] } };
 export const SinLink: Story = { name: 'Sin link', args: { entry: es.background.items[0] } };

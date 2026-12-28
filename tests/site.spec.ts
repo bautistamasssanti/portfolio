@@ -121,6 +121,13 @@ for (const path of all)
     for (const href of new Set(hrefs)) expect((await request.get(href)).status(), href).toBe(200);
   });
 
+for (const [path, name] of [['/', 'Ver presentación (PDF)'], ['/en', 'View slides (PDF, in Spanish)']] as const)
+  test(`${path}: la presentación es un PDF`, async ({ page, request }) => {
+    await page.goto(path);
+    const href = await page.getByRole('link', { name }).getAttribute('href');
+    expect((await request.get(href!)).headers()['content-type']).toBe('application/pdf');
+  });
+
 for (const path of ['/nada', '/proyectos/nada', '/en/projects/nothing'])
   test(`${path} da 404 en los dos idiomas`, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);

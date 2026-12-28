@@ -4,7 +4,8 @@ export type Locale = 'es' | 'en';
 export const slugs = ['motorsport-stats', 'zelmichat', 'portfolio'] as const;
 export type Slug = (typeof slugs)[number];
 export type Link = { label: string; href: string };
-export type Entry = { title: string; detail: string; date: string; href?: string };
+/** `href` linkea el título; `link` agrega un link con texto propio debajo del detalle. */
+export type Entry = { title: string; detail: string; date: string; href?: string; link?: Link };
 export type Case = {
   title: string;
   summary: string;

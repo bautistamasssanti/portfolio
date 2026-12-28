@@ -195,13 +195,14 @@ export const en: Content = {
     items: [
       {
         title: 'What if Formula 1 awarded different points?',
-        detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study.',
+        detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study. Group work with Marcos Lambertini.',
         date: '2024',
       },
       {
         title: 'National Time Use Survey of Argentina',
-        detail: 'Of the young people who neither studied nor worked a job on the survey day, 8 in 10 did unpaid work, mostly at home. With Python and pandas.',
+        detail: 'Of the young people who neither studied nor worked a job on the survey day, 8 in 10 did unpaid work, mostly at home. With Python and pandas, as group work with Marcos Lambertini.',
         date: '2024',
+        link: { label: 'View slides (PDF, in Spanish)', href: '/slides/uso-del-tiempo.pdf' },
       },
     ],
   },
