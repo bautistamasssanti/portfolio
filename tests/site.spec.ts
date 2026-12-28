@@ -122,10 +122,11 @@ for (const path of all)
   });
 
 for (const [path, name] of [['/', 'Ver presentación (PDF)'], ['/en', 'View slides (PDF, in Spanish)']] as const)
-  test(`${path}: la presentación es un PDF`, async ({ page, request }) => {
+  test(`${path}: las presentaciones son PDF`, async ({ page, request }) => {
     await page.goto(path);
-    const href = await page.getByRole('link', { name }).getAttribute('href');
-    expect((await request.get(href!)).headers()['content-type']).toBe('application/pdf');
+    const hrefs = await page.getByRole('link', { name }).evaluateAll(links => links.map(a => a.getAttribute('href')!));
+    expect(hrefs).toHaveLength(2);
+    for (const href of hrefs) expect((await request.get(href)).headers()['content-type']).toBe('application/pdf');
   });
 
 for (const path of ['/nada', '/proyectos/nada', '/en/projects/nothing'])

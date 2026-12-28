@@ -197,6 +197,7 @@ export const en: Content = {
         title: 'What if Formula 1 awarded different points?',
         detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study. Group work with Marcos Lambertini.',
         date: '2024',
+        link: { label: 'View slides (PDF, in Spanish)', href: '/slides/formula-1.pdf' },
       },
       {
         title: 'National Time Use Survey of Argentina',
