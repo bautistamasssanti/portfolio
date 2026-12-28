@@ -260,6 +260,8 @@ export const es: Content = {
     ],
   },
   contact: {
+    title: 'Contacto',
+    line: 'Estoy disponible full time para puestos de frontend y mobile.',
     email: { label: 'Escribime', href: 'mailto:massantibautista@gmail.com' },
     links: [
       { label: 'LinkedIn', href: 'https://linkedin.com/in/juan-bautista-massanti-almeida/' },

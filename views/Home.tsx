@@ -10,7 +10,7 @@ import { other, routes } from '@/lib/routes';
 import css from './Page.module.css';
 
 export function Home({ locale }: { locale: Locale }) {
-  const { nav, hero, projects, cases, more, data, background, certifications, stack, contact } = getContent(locale);
+  const { hero, projects, cases, more, data, background, certifications, stack, contact } = getContent(locale);
   return (
     <>
       <TopBar locale={locale} alternate={routes[other(locale)].home} />
@@ -52,7 +52,9 @@ export function Home({ locale }: { locale: Locale }) {
             <h2>{stack.title}</h2>
             <Chips items={stack.items} />
           </section>
-          <section id="contact" className={css.contact} aria-label={nav.contact}>
+          <section id="contact" className={css.contact}>
+            <h2>{contact.title}</h2>
+            <p>{contact.line}</p>
             <div className={css.actions}>
               <Button href={contact.email.href} icon="mail">{contact.email.label}</Button>
               {contact.links.map(link => <Button key={link.href} href={link.href} variant="tonal">{link.label}</Button>)}

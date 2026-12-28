@@ -238,6 +238,8 @@ export const en: Content = {
   },
   stack: { title: 'What I work with', items: es.stack.items },
   contact: {
+    title: 'Contact',
+    line: 'I am available full time for frontend and mobile roles.',
     email: { label: 'Email me', href: es.contact.email.href },
     links: es.contact.links,
     footer: 'Designed in Figma and built with Next.js and Claude Code.',
