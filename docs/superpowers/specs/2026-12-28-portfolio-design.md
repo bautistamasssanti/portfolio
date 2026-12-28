@@ -1,6 +1,6 @@
 # Portfolio de Bautista Massanti: spec
 
-Fecha: 2026-12-28. Estado: para revisar.
+Fecha: 2026-12-28. Estado: aprobada.
 
 ## 1. Objetivo
 
@@ -47,7 +47,7 @@ Los textos en español son los del Figma. Los de inglés se escriben con el mism
 Una columna de lectura con: título, resumen, ficha (rol, fechas, equipo, tecnologías), links y secciones cortas: el problema, qué hice, decisiones y qué aprendí. Cierra con el link al caso siguiente. No tiene diseño en Figma: se arma con los mismos componentes y se revisa en el navegador.
 
 - **Motorsport Stats:** app Android de F1, único autor. MVVM, Hilt, Room, notificaciones programadas y biometría. Incluye la historia del bug de 2025: Wikipedia empezó a bloquear clientes sin identificar, la pantalla esperaba la foto sin límite y cada pedido a la API de F1 se triplicaba por redirecciones. Se aclara que el diagnóstico se hizo con Claude Code.
-- **ZelmiChat:** chat principal, cambio de conversación y back-office, en un equipo de 2 frontend y 4 backend. Componentes compuestos, Context y Hooks, diseño adaptable. Texto y link a zelmiralearning.com, sin capturas.
+- **ZelmiChat:** chat principal, cambio de conversación y back-office, en un equipo de 2 frontend y 4 backend. Se aclara que fue un proyecto con una empresa real dentro de la materia Laboratorio III (Universidad Austral). Componentes compuestos, Context y Hooks, diseño adaptable. Texto y link a zelmiralearning.com, sin capturas.
 - **Este portfolio:** del Figma al código. Variables, paletas, paisaje y accesibilidad. Se aclara qué hizo Bautista y qué se construyó con Claude Code.
 
 ### Design system
