@@ -76,6 +76,21 @@ test('un caso permite volver a proyectos y pasar al anterior y al siguiente', as
   await expect(page.locator('#projects')).toBeInViewport();
 });
 
+test('los botones con ícono tienen el mismo aire a los dos lados', async ({ page }) => {
+  for (const path of ['/', '/proyectos/zelmichat']) {
+    await page.goto(path);
+    await page.evaluate(() => document.fonts.ready);
+    const gaps = await page.locator('main a:has(> svg)').evaluateAll(links => links.map(a => {
+      const text = document.createRange();
+      text.selectNodeContents([...a.childNodes].find(n => n.nodeType === Node.TEXT_NODE)!);
+      const box = a.getBoundingClientRect(), parts = [text.getBoundingClientRect(), a.querySelector('path')!.getBoundingClientRect()];
+      return Math.min(...parts.map(r => r.left)) - box.left - (box.right - Math.max(...parts.map(r => r.right)));
+    }));
+    expect(gaps.length).toBeGreaterThan(2);
+    for (const gap of gaps) expect(Math.abs(gap)).toBeLessThan(1);
+  }
+});
+
 test('las secciones quedan centradas en la barra', async ({ page }) => {
   await page.goto('/');
   for (const width of [768, 1440]) {

@@ -12,6 +12,10 @@
 @media (max-width: 379px) {
   .button { padding-inline: var(--space-4); }
 }
+/* Los íconos traen aire dentro de su cuadro: se descuenta para que el contenido se vea centrado. */
+.arrow svg { margin-right: -4px; }
+.back svg { margin-left: -4px; }
+.mail svg { margin-right: -2px; }
 .button:active { border-radius: var(--radius-md); }
 .filled { background-color: var(--color-primary); color: var(--color-on-primary); }
 .filled:hover { background-color: color-mix(in srgb, var(--color-primary), var(--color-on-primary) 8%); }
