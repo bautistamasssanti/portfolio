@@ -656,8 +656,8 @@ jobs:
 
 ### Tarea 8: revisión final y publicación
 
-- [ ] **Paso 1:** Lighthouse en celular sobre la versión de producción, inicio y un caso: rendimiento de 95 o más, accesibilidad 100, CLS menor a 0,1.
-- [ ] **Paso 2:** controlar cada dato contra el perfil y la lista privada de nombres, incluido el historial de git. Abrir cada link externo.
+- [x] **Paso 1:** Lighthouse en celular sobre la versión de producción, inicio y un caso: rendimiento de 95 o más, accesibilidad 100, CLS menor a 0,1.
+- [x] **Paso 2:** controlar cada dato contra el perfil y la lista privada de nombres, incluido el historial de git. Abrir cada link externo.
 - [ ] **Paso 3:** Bautista revisa el sitio local y los textos, en particular "qué aprendí" de cada caso.
 - [ ] **Paso 4, con su OK:** crear el repo público, subir `main`, conectar Vercel y confirmar la URL. Si cambia, se corrige `site` en `lib/metadata.ts`.
 - [ ] **Paso 5:** repetir la revisión en la URL pública, incluido Safari en iPhone.
