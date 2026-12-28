@@ -38,6 +38,15 @@ styles/tokens.css, global.css
 tests/site.spec.ts, theme.spec.ts, a11y.spec.ts, storybook.spec.ts
 ```
 
+## Cambios al ejecutar (tareas 1 a 4)
+
+- `next.config.ts` se crea en la tarea 7, junto con la página 404 que lo necesita.
+- `Case` suma `facts`, `sections` y `shots` en la tarea 5, cuando existen las páginas que los usan. `link` es obligatorio.
+- `Chip` pasó a ser `Chips` (la lista completa) y los íconos viven en `Icon`.
+- La galleta del sol y la del selector salen de `lib/shapes.ts`.
+- En tablet (desde 700 px) la primera tarjeta ocupa todo el ancho y la barra muestra las secciones, como en el Figma. Las tres columnas empiezan en 1100 px.
+- El código vigente es el del repo: los bloques de abajo son el punto de partida.
+
 ---
 
 ### Tarea 1: sitio navegable en dos idiomas
@@ -46,7 +55,7 @@ tests/site.spec.ts, theme.spec.ts, a11y.spec.ts, storybook.spec.ts
 
 **Produce:** `Locale`, `Slug`, `Content`, `getContent(locale): Content`, `routes[locale].home | .project(slug)`, `<Shell locale>`.
 
-- [ ] **Paso 1: proyecto base**
+- [x] **Paso 1: proyecto base**
 
 ```bash
 npm init -y
@@ -73,7 +82,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Paso 2: prueba que falla**
+- [x] **Paso 2: prueba que falla**
 
 ```ts
 // tests/site.spec.ts
@@ -95,7 +104,7 @@ for (const [path, lang] of homes) {
 
 Correr `npm test`. Se espera que falle: no hay páginas.
 
-- [ ] **Paso 3: contenido y rutas**
+- [x] **Paso 3: contenido y rutas**
 
 ```ts
 // content/types.ts
@@ -145,7 +154,7 @@ export const other = (l: Locale): Locale => (l === 'es' ? 'en' : 'es');
 
 `es.ts` toma los textos del Figma (nodo `19:140`) y los casos de la tarea 5. `en.ts` dice lo mismo en inglés natural. Tipos obligatorios: si falta un texto, `npm run typecheck` falla.
 
-- [ ] **Paso 4: layouts y páginas**
+- [x] **Paso 4: layouts y páginas**
 
 ```tsx
 // components/Shell.tsx
@@ -179,8 +188,8 @@ export default function Page() { return <Home locale="es" />; }
 
 En esta tarea `Home` muestra las secciones de la spec con HTML semántico (`header`, `main`, `section`, `h1`, `h2`) y sin estilos. `lib/theme.ts` arranca con `export const themeScript = ''` y se completa en la tarea 2.
 
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Se espera que pase.
-- [ ] **Paso 6:** commit `feat: bilingual site skeleton`.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Se espera que pase.
+- [x] **Paso 6:** commit `feat: bilingual site skeleton`.
 
 ---
 
@@ -190,7 +199,7 @@ En esta tarea `Home` muestra las secciones de la spec con HTML semántico (`head
 
 **Produce:** `palettes`, `modes`, `themeScript`, `<ThemePicker t={Content['theme']}>`, variables `--color-*`, `--sky-1..2`, `--hill-1..5`, `--space-*`, `--radius-*`, `--ease-fast`, `--ease-spatial`, `--ease-effects` y sus `--dur-*`.
 
-- [ ] **Paso 1: pruebas que fallan**
+- [x] **Paso 1: pruebas que fallan**
 
 ```ts
 // tests/theme.spec.ts
@@ -234,7 +243,7 @@ test('el selector se maneja con teclado y se cierra con Escape', async ({ page }
 });
 ```
 
-- [ ] **Paso 2: tema**
+- [x] **Paso 2: tema**
 
 ```ts
 // lib/theme.ts
@@ -252,7 +261,7 @@ export function setMode(m: Mode) {
 }
 ```
 
-- [ ] **Paso 3: `styles/tokens.css`**
+- [x] **Paso 3: `styles/tokens.css`**
 
 Los valores salen de las variables del Figma (colecciones `Paleta`, `Espacio` y `Radio`), que se generaron con el algoritmo de Material (TonalSpot, spec 2025). Estructura, con todos los roles de `Paleta` en cada paleta:
 
@@ -267,7 +276,7 @@ Los valores salen de las variables del Figma (colecciones `Paleta`, `Espacio` y 
 
 Los resortes son `linear()` de 25 puntos calculados con amortiguación y rigidez de la spec: 0,6/800, 0,8/380 y 1,0/1600.
 
-- [ ] **Paso 4: selector**
+- [x] **Paso 4: selector**
 
 ```tsx
 // components/ThemePicker.tsx
@@ -302,8 +311,8 @@ export function ThemePicker({ t }: { t: Content['theme'] }) {
 
 `.root` está oculto salvo con `:global([data-js])`, porque sin JavaScript no sirve.
 
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Se espera que pase.
-- [ ] **Paso 6:** commit `feat: palettes and color modes`.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Se espera que pase.
+- [x] **Paso 6:** commit `feat: palettes and color modes`.
 
 ---
 
@@ -313,7 +322,7 @@ export function ThemePicker({ t }: { t: Content['theme'] }) {
 
 **Consume:** tokens y contenido. **Produce:** `<TopBar locale alternate>`, `<Button href variant="filled"|"tonal" icon?>`, `<Chip>`, `<ProjectCard locale slug>`, `<ListItem entry>`.
 
-- [ ] **Paso 1: pruebas que fallan**
+- [x] **Paso 1: pruebas que fallan**
 
 ```ts
 // tests/a11y.spec.ts
@@ -338,7 +347,7 @@ for (const width of [320, 390, 768, 1440]) for (const path of ['/', '/en'])
   });
 ```
 
-- [ ] **Paso 2:** implementar los componentes con las medidas del tablero Componentes (`7:2`). Reglas que no se ven en el Figma:
+- [x] **Paso 2:** implementar los componentes con las medidas del tablero Componentes (`7:2`). Reglas que no se ven en el Figma:
 
 ```css
 /* Button.module.css */
@@ -351,9 +360,9 @@ for (const width of [320, 390, 768, 1440]) for (const path of ['/', '/en'])
 
 Radio de 24 px y no 999: así la transición a 12 px se ve completa. La grilla de tarjetas usa `repeat(auto-fit, minmax(min(100%, 340px), 1fr))`. Los links de sección de la barra se ocultan debajo de 900 px. El primer elemento enfocable es "Saltar al contenido".
 
-- [ ] **Paso 3:** comparar capturas a 390, 768 y 1440 px con los nodos `19:596`, `19:372` y `19:140`, y corregir diferencias.
-- [ ] **Paso 4:** `npm run typecheck && npm test`. Se espera que pase.
-- [ ] **Paso 5:** commit `feat: home page`.
+- [x] **Paso 3:** comparar capturas a 390, 768 y 1440 px con los nodos `19:596`, `19:372` y `19:140`, y corregir diferencias.
+- [x] **Paso 4:** `npm run typecheck && npm test`. Se espera que pase.
+- [x] **Paso 5:** commit `feat: home page`.
 
 ---
 
@@ -363,7 +372,7 @@ Radio de 24 px y no 999: así la transición a 12 px se ve completa. La grilla d
 
 **Produce:** `layers: { path: string; trees: Tree[]; lag: number }[]`, `sun: string`, `<Landscape>{texto}</Landscape>`.
 
-- [ ] **Paso 1: pruebas que fallan**
+- [x] **Paso 1: pruebas que fallan**
 
 ```ts
 // tests/site.spec.ts, se agrega
@@ -384,7 +393,7 @@ test('con movimiento reducido queda quieto', async ({ page }) => {
 });
 ```
 
-- [ ] **Paso 2: formas, calculadas al compilar**
+- [x] **Paso 2: formas, calculadas al compilar**
 
 ```ts
 // lib/landscape.ts
@@ -406,7 +415,7 @@ export const layers = hills.map((h, i) => ({
 export const sun = `M${Array.from({ length: 121 }, (_, i) => { const a = (i / 120) * Math.PI * 2, r = 92 + 7 * Math.cos(12 * a); return `${(100 + r * Math.cos(a)).toFixed(1)} ${(100 + r * Math.sin(a)).toFixed(1)}`; }).join('L')}Z`;
 ```
 
-- [ ] **Paso 3: movimiento**
+- [x] **Paso 3: movimiento**
 
 ```css
 /* Landscape.module.css */
@@ -419,8 +428,8 @@ export const sun = `M${Array.from({ length: 121 }, (_, i) => { const a = (i / 12
 
 Orden de atrás hacia adelante: sol (0,90), colinas 1 y 2, texto (0,55), colinas 3 a 5. Todos los SVG llevan `aria-hidden="true"`. `main` tiene esquinas superiores de 48 px y margen superior de -48 px.
 
-- [ ] **Paso 4:** mirar el sol y el texto a 320, 390, 768 y 1440 px, y también apaisado (844 × 390). El sol no debe tapar el texto.
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: scroll landscape`.
+- [x] **Paso 4:** mirar el sol y el texto a 320, 390, 768 y 1440 px, y también apaisado (844 × 390). El sol no debe tapar el texto.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: scroll landscape`.
 
 ---
 
