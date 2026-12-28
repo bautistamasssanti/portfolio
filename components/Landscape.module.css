@@ -14,6 +14,9 @@
   aspect-ratio: 1;
   background: var(--color-tertiary-container);
 }
+/* Marco para las capas del fondo: sobra 100svh por debajo (la escena lo recorta) para que `pinned` pueda quedar fija. */
+.far { position: absolute; inset: 0 0 -100svh; pointer-events: none; }
+.pinned { position: relative; height: calc(100% - 100svh); }
 .intro {
   inset: clamp(104px, 17svh, 180px) 0 auto;
   padding: 0 max(24px, calc((100% - 1200px) / 2));
@@ -34,6 +37,17 @@
       animation-timeline: scroll(root);
       animation-range: 0 100svh;
     }
+    /* A veces el navegador mueve la página un cuadro antes que la animación, y el salto es proporcional a lo que la
+       capa compensa. Las del fondo casi no se mueven: quedan fijas con sticky y se anima solo la diferencia. */
+    .pinned { position: sticky; top: 0; }
+    .pinned > * { --shift: calc(var(--lag) - 1); }
+    .sun {
+      animation: drift linear both, spin 120s linear infinite;
+      animation-timeline: scroll(root), auto;
+      animation-range: 0 100svh, normal;
+    }
   }
 }
-@keyframes drift { to { transform: translateY(calc(var(--lag) * 100svh)); } }
+/* `translate` y `rotate` por separado, para que el giro del sol no desvíe su recorrido. */
+@keyframes drift { to { translate: 0 calc(var(--shift, var(--lag)) * 100svh); } }
+@keyframes spin { to { rotate: 1turn; } }

@@ -26,9 +26,13 @@ function Layer({ index }: { index: number }) {
 export function Landscape({ compact = false, children }: { compact?: boolean; children: ReactNode }) {
   return (
     <div className={`${css.scene} ${compact ? css.compact : ''}`}>
-      <div className={css.sun} style={lag(0.9, { clipPath: cookie(3.5) })} />
-      {!compact && <Layer index={0} />}
-      {!compact && <Layer index={1} />}
+      <div className={css.far}>
+        <div className={css.pinned}>
+          <div className={css.sun} style={lag(0.9, { clipPath: cookie(3.5) })} />
+          {!compact && <Layer index={0} />}
+          {!compact && <Layer index={1} />}
+        </div>
+      </div>
       <div className={css.intro} style={lag(0.55)}>{children}</div>
       {!compact && <Layer index={2} />}
       <Layer index={3} />
