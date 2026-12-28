@@ -22,15 +22,15 @@ function Layer({ index }: { index: number }) {
   );
 }
 
-/** Portada: el texto va entre la segunda colina y la tercera. */
-export function Landscape({ children }: { children: ReactNode }) {
+/** Portada: el texto va entre la segunda colina y la tercera. `compact` es la versión baja de las páginas internas. */
+export function Landscape({ compact = false, children }: { compact?: boolean; children: ReactNode }) {
   return (
-    <div className={css.scene}>
+    <div className={`${css.scene} ${compact ? css.compact : ''}`}>
       <div className={css.sun} style={lag(0.9, { clipPath: cookie(3.5) })} />
-      <Layer index={0} />
-      <Layer index={1} />
+      {!compact && <Layer index={0} />}
+      {!compact && <Layer index={1} />}
       <div className={css.intro} style={lag(0.55)}>{children}</div>
-      <Layer index={2} />
+      {!compact && <Layer index={2} />}
       <Layer index={3} />
       <Layer index={4} />
     </div>

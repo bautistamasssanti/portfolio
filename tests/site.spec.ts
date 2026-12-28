@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { slugs } from '../content/types';
 
 const homes = [['/', 'es'], ['/en', 'en']] as const;
 
@@ -15,14 +16,15 @@ for (const [path, lang] of homes) {
   });
 }
 
-for (const width of [320, 390, 768, 1440])
-  for (const [path] of homes)
-    test(`${path} no desborda a ${width} px`, async ({ page }) => {
+for (const path of ['/', '/en', ...slugs.map(slug => `/proyectos/${slug}`)])
+  test(`${path} no desborda entre 320 y 1440 px`, async ({ page }) => {
+    await page.goto(path);
+    for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 800 });
-      await page.goto(path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-      expect(overflow).toBe(0);
-    });
+      expect(overflow, `a ${width} px`).toBe(0);
+    }
+  });
 
 test('el botón de idioma lleva a la misma página en el otro idioma', async ({ page }) => {
   await page.goto('/');
@@ -50,4 +52,47 @@ test('con movimiento reducido el paisaje queda quieto', async ({ page }) => {
   await scrollDown(page);
   await page.waitForTimeout(100);
   expect(await hillTop(page)).toBeCloseTo(before, 0);
+});
+
+for (const slug of slugs)
+  test(`caso ${slug}: se abre desde el inicio y cambia de idioma`, async ({ page }) => {
+    await page.goto('/');
+    await page.locator(`a[href="/proyectos/${slug}"]`).click();
+    await expect(page).toHaveURL(`/proyectos/${slug}`);
+    await expect(page.locator('h1')).toBeVisible();
+    await page.getByRole('link', { name: 'English' }).click();
+    await expect(page).toHaveURL(`/en/projects/${slug}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  });
+
+test('las imágenes cargan', async ({ page }) => {
+  await page.goto('/proyectos/motorsport-stats');
+  const image = page.locator('main img');
+  await image.scrollIntoViewIfNeeded();
+  await expect.poll(() => image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+});
+
+const all = ['/', '/en', ...slugs.flatMap(slug => [`/proyectos/${slug}`, `/en/projects/${slug}`])];
+for (const path of all)
+  test(`${path}: metadatos, links internos y sin teléfonos`, async ({ page, request }) => {
+    await page.goto(path);
+    await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.{40,}/);
+    await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(2);
+    expect(await page.content()).not.toMatch(/\+?54[\s)]*9?[\s-]*11[\s-]*\d{4}/);
+    const hrefs = await page.locator('a[href^="/"], meta[property="og:image"]').evaluateAll(nodes =>
+      nodes.map(n => new URL(n.getAttribute('href') ?? n.getAttribute('content')!, location.href).pathname),
+    );
+    for (const href of new Set(hrefs)) expect((await request.get(href)).status(), href).toBe(200);
+  });
+
+for (const path of ['/nada', '/proyectos/nada', '/en/projects/nothing'])
+  test(`${path} da 404 en los dos idiomas`, async ({ page }) => {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.getByRole('link', { name: 'Ir al inicio' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Go to home' })).toBeVisible();
+  });
+
+test('el sitemap lista las ocho páginas', async ({ request }) => {
+  const xml = await (await request.get('/sitemap.xml')).text();
+  expect(xml.match(/<loc>/g)).toHaveLength(all.length);
 });

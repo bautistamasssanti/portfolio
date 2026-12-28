@@ -1,0 +1,12 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+  padding: 0 max(24px, calc((100% - 1200px) / 2)) var(--space-8);
+  color: var(--color-on-surface-variant);
+  font: var(--type-label-m);
+}
+.footer a { padding-block: 14px; color: inherit; border-radius: var(--radius-sm); }
+.footer a:hover { color: var(--color-on-surface); }

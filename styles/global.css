@@ -16,7 +16,9 @@ svg { display: block; flex: none; }
 
 :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 
+/* Fundido entre páginas en los navegadores que lo admiten. */
 @media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
   html { scroll-behavior: smooth; }
 }
 @media (prefers-reduced-motion: reduce) {

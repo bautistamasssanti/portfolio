@@ -5,17 +5,27 @@ export const slugs = ['motorsport-stats', 'zelmichat', 'portfolio'] as const;
 export type Slug = (typeof slugs)[number];
 export type Link = { label: string; href: string };
 export type Entry = { title: string; detail: string; date: string; href?: string };
-export type Case = { title: string; summary: string; tags: string[]; link: Link };
+export type Case = {
+  title: string;
+  summary: string;
+  tags: string[];
+  /** El primero también va en la tarjeta del inicio. */
+  links: Link[];
+  facts: { label: string; value: string }[];
+  sections: { title: string; body: string[] }[];
+  image?: { src: string; alt: string; width: number; height: number };
+};
 
 export type Content = {
   meta: { title: string; description: string };
   nav: { skip: string; label: string; projects: string; experience: string; contact: string; otherLanguage: string };
   hero: { name: string; line: string; projects: string; cv: Link };
-  projects: { title: string; readCase: string };
+  projects: { title: string; readCase: string; next: string };
   cases: Record<Slug, Case>;
   more: { title: string; items: Entry[] };
   background: { title: string; items: Entry[] };
   stack: { title: string; items: string[] };
-  contact: { title: string; line: string; email: Link; links: Link[]; footer: string };
+  contact: { title: string; line: string; email: Link; links: Link[]; footer: string; storybook: Link };
+  notFound: { line: string; home: string };
   theme: { open: string; palette: string; mode: string; palettes: Record<Palette, string>; modes: Record<Mode, string> };
 };

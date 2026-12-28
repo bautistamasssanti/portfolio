@@ -1,8 +1,7 @@
-import type { Metadata } from 'next';
-import { getContent } from '@/content';
+import { homeMetadata } from '@/lib/metadata';
 import { Home } from '@/views/Home';
 
-export const metadata: Metadata = getContent('es').meta;
+export const metadata = homeMetadata('es');
 
 export default function Page() {
   return <Home locale="es" />;

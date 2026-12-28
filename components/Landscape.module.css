@@ -22,6 +22,11 @@
   .sun { top: 20%; right: 12%; }
 }
 
+.compact { height: auto; min-height: 0; }
+.compact .intro { position: relative; inset: auto; padding-block: 124px 220px; }
+.compact .layer { height: 220px; overflow: visible; }
+.compact .sun { top: auto; bottom: 90px; }
+
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
     .layer, .sun, .intro {

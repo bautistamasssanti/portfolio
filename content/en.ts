@@ -20,25 +20,137 @@ export const en: Content = {
     projects: 'See projects',
     cv: { label: 'CV as PDF', href: '/cv/Bautista_Massanti_CV_EN.pdf' },
   },
-  projects: { title: 'Projects', readCase: 'Read case' },
+  projects: { title: 'Projects', readCase: 'Read case', next: 'Next case' },
   cases: {
     'motorsport-stats': {
       title: 'Motorsport Stats',
       summary: 'An Android app for Formula 1 stats, built with Kotlin and Jetpack Compose.',
       tags: es.cases['motorsport-stats'].tags,
-      link: { label: 'See code', href: es.cases['motorsport-stats'].link.href },
+      links: [{ label: 'See code', href: es.cases['motorsport-stats'].links[0].href }],
+      facts: [
+        { label: 'Role', value: 'Sole developer' },
+        { label: 'Dates', value: 'Mar - Jul 2025' },
+        { label: 'Context', value: 'Mobile development course, Universidad Austral' },
+        { label: 'Tech', value: 'Kotlin, Jetpack Compose, Hilt, Room, Retrofit, Firebase' },
+      ],
+      sections: [
+        {
+          title: 'The problem',
+          body: [
+            'I wanted to push myself to build a complete app on my own, from the interface to the data. I chose Formula 1: seasons, session results, drivers and teams in one place.',
+          ],
+        },
+        {
+          title: 'What I did',
+          body: [
+            'The screens in Jetpack Compose, with a custom Material 3 theme in light and dark. Behind them, an MVVM architecture with Hilt for dependency injection and state handled with StateFlow and coroutines.',
+            'Also Firebase sign-in, biometric authentication, on-device data with Room and scheduled session notifications.',
+          ],
+        },
+        {
+          title: 'The bug that showed up by itself',
+          body: [
+            'A year and a half later I opened the app again: photos did not load and the race screen was stuck on “Loading” forever. My code had not changed.',
+            'I investigated it with Claude Code. Wikipedia, where the photos come from, had started rejecting programs that do not identify themselves. And my screen waited for the photo with no time limit: if it never arrived, nothing else was shown.',
+            'Another problem came up along the way. Because of two redirects, each data request was really three, and the results API allows four per second. In my test, 8 out of 18 requests failed. With the addresses fixed, none out of 27 did.',
+          ],
+        },
+        {
+          title: 'What I learned',
+          body: [
+            'An external service can change at any time, so the app has to show something useful even when one part fails.',
+            'Next up is caching the results instead of requesting them every time, and adding automated tests, which it does not have today.',
+          ],
+        },
+      ],
+      image: {
+        ...es.cases['motorsport-stats'].image!,
+        alt: 'Race results in the app: position, driver, team, time, fastest lap and points.',
+      },
     },
     zelmichat: {
       title: 'ZelmiChat',
       summary: 'An AI assistant for teachers, in production with real users.',
       tags: es.cases.zelmichat.tags,
-      link: { label: 'Visit site', href: es.cases.zelmichat.link.href },
+      links: [{ label: 'Visit site', href: es.cases.zelmichat.links[0].href }],
+      facts: [
+        { label: 'Role', value: 'Frontend developer' },
+        { label: 'Dates', value: 'Feb - Nov 2024' },
+        { label: 'Team', value: '2 people on frontend and 4 on backend' },
+        { label: 'Tech', value: 'Next.js, React, TypeScript, Sass, NextAuth' },
+      ],
+      sections: [
+        {
+          title: 'The problem',
+          body: [
+            'ZelmiChat is an AI assistant that helps teachers adapt content to their students. It is in production, with real users.',
+            'We built it for Zelmira, a real company, over the whole academic year, as part of the Laboratorio III course at Universidad Austral.',
+          ],
+        },
+        {
+          title: 'What I did',
+          body: [
+            'The main chat, conversation switching and the admin back office, integrated with the backend API. Also sign-in and reading PDFs inside the app.',
+            'I also took part in the initial architecture, planned the frontend work with Scrum and ran the client demos.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          body: [
+            'I built the components through composition (Compound Components), with shared state in React Context. Each screen combines the pieces it needs instead of adding options to one giant component.',
+            'Styles were mobile-first, with Sass modules, and I designed chatbot and back-office components in Figma.',
+          ],
+        },
+        {
+          title: 'What I learned',
+          body: [
+            'How to work on a product that real people use: estimating, agreeing with backend before writing code and showing progress to a client.',
+          ],
+        },
+      ],
     },
     portfolio: {
       title: 'This portfolio',
       summary: 'From Figma to code: its own design system, three palettes and a landscape that reacts to scrolling.',
       tags: es.cases.portfolio.tags,
-      link: { label: 'See code', href: es.cases.portfolio.link.href },
+      links: [
+        { label: 'See code', href: es.cases.portfolio.links[0].href },
+        { label: 'See Storybook', href: es.cases.portfolio.links[1].href },
+      ],
+      facts: [
+        { label: 'Role', value: 'Direction, design decisions and review' },
+        { label: 'Dates', value: 'Dec 2026' },
+        { label: 'Process', value: 'Designed and coded with Claude Code' },
+        { label: 'Tech', value: 'Next.js, React, TypeScript, CSS, Storybook, Playwright' },
+      ],
+      sections: [
+        {
+          title: 'The problem',
+          body: [
+            'A frontend portfolio has to show the work and be a sample of it at the same time. I wanted one that was light, accessible and did not look like a template.',
+          ],
+        },
+        {
+          title: 'What I did',
+          body: [
+            'I worked with Claude Code from start to finish. I defined what to build, chose between alternatives and reviewed every stage; Claude Code put the boards together and wrote most of the code.',
+            'We started with a small design system in Figma, based on Material 3 Expressive, and the home page on mobile, tablet and desktop. Only once that was approved did we start coding, with tests written before each part.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          body: [
+            'The landscape on the home page is made of shapes drawn in code, with no images. That is why it changes with the palette, and it moves with a CSS animation tied to scrolling, without JavaScript. If your device asks for reduced motion, it stays still.',
+            'Every color is a variable with a light and a dark value. That makes three palettes in two modes, and the tests check accessibility in all six combinations.',
+          ],
+        },
+        {
+          title: 'What I learned',
+          body: [
+            'Automated tests do not see everything. None of them noticed a hill covering a button on small screens: the screenshots did. That is why every change goes through both.',
+          ],
+        },
+      ],
     },
   },
   more: {
@@ -87,7 +199,9 @@ export const en: Content = {
     email: { label: 'Email me', href: es.contact.email.href },
     links: es.contact.links,
     footer: 'Designed in Figma and built with Next.js and Claude Code.',
+    storybook: { label: 'See the components in Storybook (in Spanish)', href: es.contact.storybook.href },
   },
+  notFound: { line: 'This page does not exist or has moved.', home: 'Go to home' },
   theme: {
     open: 'Change colors',
     palette: 'Palette',

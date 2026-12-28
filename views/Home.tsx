@@ -1,12 +1,13 @@
 import { Button } from '@/components/Button';
 import { Chips } from '@/components/Chips';
+import { Footer } from '@/components/Footer';
 import { Landscape } from '@/components/Landscape';
 import { ListItem } from '@/components/ListItem';
 import { ProjectCard } from '@/components/ProjectCard';
 import { TopBar } from '@/components/TopBar';
 import { getContent, slugs, type Locale } from '@/content';
 import { other, routes } from '@/lib/routes';
-import css from './Home.module.css';
+import css from './Page.module.css';
 
 export function Home({ locale }: { locale: Locale }) {
   const { hero, projects, cases, more, background, stack, contact } = getContent(locale);
@@ -27,7 +28,7 @@ export function Home({ locale }: { locale: Locale }) {
             <h2>{projects.title}</h2>
             <div className={css.cards}>
               {slugs.map(slug => (
-                <ProjectCard key={slug} project={cases[slug]} href={routes[locale].project(slug)} readCase={projects.readCase} />
+                <ProjectCard key={slug} slug={slug} project={cases[slug]} href={routes[locale].project(slug)} readCase={projects.readCase} />
               ))}
             </div>
           </section>
@@ -53,7 +54,7 @@ export function Home({ locale }: { locale: Locale }) {
           </section>
         </div>
       </main>
-      <footer className={css.footer}>{contact.footer}</footer>
+      <Footer locale={locale} />
     </>
   );
 }

@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { palettes } from '../lib/theme';
 
-const pages = ['/'];
+const pages = ['/', '/proyectos/motorsport-stats'];
 
 for (const path of pages)
   for (const palette of palettes)

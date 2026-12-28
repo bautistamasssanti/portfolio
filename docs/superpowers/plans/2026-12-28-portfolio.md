@@ -6,7 +6,7 @@
 
 **Arquitectura:** Next.js con App Router y dos layouts raíz, uno por idioma. Las rutas son archivos mínimos que llaman a vistas compartidas (`views/`), que reciben el idioma y leen los textos de `content/`. Todo color, espacio y resorte vive en `styles/tokens.css`. El único componente de cliente es el selector de paleta.
 
-**Tecnologías:** Next.js 16.5, React 19, TypeScript 5, CSS Modules, Storybook 11, Playwright y axe.
+**Tecnologías:** Next.js 16.5, React 19, TypeScript 5, CSS Modules, Storybook 10, Playwright y axe.
 
 **Spec:** `docs/superpowers/specs/2026-12-28-portfolio-design.md`
 
@@ -38,13 +38,18 @@ styles/tokens.css, global.css
 tests/site.spec.ts, theme.spec.ts, a11y.spec.ts, storybook.spec.ts
 ```
 
-## Cambios al ejecutar (tareas 1 a 4)
+## Cambios al ejecutar (tareas 1 a 7)
 
 - `next.config.ts` se crea en la tarea 7, junto con la página 404 que lo necesita.
 - `Case` suma `facts`, `sections` y `shots` en la tarea 5, cuando existen las páginas que los usan. `link` es obligatorio.
 - `Chip` pasó a ser `Chips` (la lista completa) y los íconos viven en `Icon`.
 - La galleta del sol y la del selector salen de `lib/shapes.ts`.
 - En tablet (desde 700 px) la primera tarjeta ocupa todo el ancho y la barra muestra las secciones, como en el Figma. Las tres columnas empiezan en 1100 px.
+- **Storybook 10.6 y no 11:** la 11 pide Node 22.12 y el proyecto se desarrolla con Node 20.
+- Los casos usan una sola captura (resultados de la carrera). ZelmiChat y este portfolio llevan portadas dibujadas en `Cover`.
+- `links` del caso es una lista: el primero también va en la tarjeta. El pie vive en `Footer`.
+- La portada de las páginas internas es `Landscape` con `compact`. El fundido entre páginas usa `@view-transition`, sin JavaScript.
+- La prueba de desborde mide los cuatro anchos en una sola carga por página.
 - El código vigente es el del repo: los bloques de abajo son el punto de partida.
 
 ---
@@ -439,7 +444,7 @@ Orden de atrás hacia adelante: sol (0,90), colinas 1 y 2, texto (0,55), colinas
 
 **Consume:** `slugs`, `Case`, `routes`. **Produce:** seis páginas estáticas.
 
-- [ ] **Paso 1: pruebas que fallan.** En `a11y.spec.ts`, `pages` pasa a `['/', '/proyectos/motorsport-stats']`. En `site.spec.ts`:
+- [x] **Paso 1: pruebas que fallan.** En `a11y.spec.ts`, `pages` pasa a `['/', '/proyectos/motorsport-stats']`. En `site.spec.ts`:
 
 ```ts
 import { slugs } from '../content/types';
@@ -454,7 +459,7 @@ test('un caso inexistente da 404', async ({ page }) => {
 });
 ```
 
-- [ ] **Paso 2: rutas**
+- [x] **Paso 2: rutas**
 
 ```tsx
 // app/(es)/proyectos/[slug]/page.tsx  (en inglés: app/(en)/en/projects/[slug]/page.tsx con locale="en")
@@ -467,7 +472,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 }
 ```
 
-- [ ] **Paso 3: contenido.** Cuatro secciones por caso, de uno o dos párrafos cortos. Hechos permitidos:
+- [x] **Paso 3: contenido.** Cuatro secciones por caso, de uno o dos párrafos cortos. Hechos permitidos:
 
 | Caso | Hechos |
 |---|---|
@@ -475,8 +480,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 | ZelmiChat | Feb - nov 2024, 2 frontend y 4 backend, materia Laboratorio III con una empresa real. Chat principal, cambio de conversación, back-office, arquitectura inicial, Compound Components, Context y Hooks, Sass adaptable, API REST, componentes en Figma, Scrum y demos al cliente |
 | Este portfolio | Dic 2026. Design system en Figma, tres paletas por dos modos, paisaje sin JavaScript, axe en las seis combinaciones. Decisiones y diseño de Bautista; construcción con Claude Code |
 
-- [ ] **Paso 4: capturas.** Resultados de la carrera y temporada 2025, sin fotos ni mapas de terceros. Se recortan los 128 px de la barra de estado y se guardan a 720 px de ancho en WebP con `sharp`, que ya viene con Next.
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: case studies`.
+- [x] **Paso 4: capturas.** Resultados de la carrera y temporada 2025, sin fotos ni mapas de terceros. Se recortan los 128 px de la barra de estado y se guardan a 720 px de ancho en WebP con `sharp`, que ya viene con Next.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: case studies`.
 
 ---
 
@@ -486,10 +491,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
 **Consume:** componentes, `styles/tokens.css`, `palettes`. **Produce:** catálogo estático en `public/storybook`, servido en `/storybook`.
 
-- [ ] **Paso 1: instalar y configurar**
+- [x] **Paso 1: instalar y configurar**
 
 ```bash
-npm i -D storybook@11.1.2 @storybook/nextjs-vite@11.1.2 @storybook/addon-a11y@11.1.2 vite@8
+npm i -D storybook@10.6.11 @storybook/nextjs-vite@10.6.11 @storybook/addon-a11y@10.6.11 vite@8
 npm pkg set scripts.storybook="storybook dev -p 6006" scripts.build="storybook build --quiet -o public/storybook && next build"
 echo "public/storybook/" >> .gitignore
 ```
@@ -531,7 +536,7 @@ export default {
 redirects: async () => [{ source: '/storybook', destination: '/storybook/index.html', permanent: false }],
 ```
 
-- [ ] **Paso 2: prueba que recorre todas las historias**
+- [x] **Paso 2: prueba que recorre todas las historias**
 
 ```ts
 // tests/storybook.spec.ts
@@ -553,7 +558,7 @@ for (const mode of ['light', 'dark']) test(`todas las historias cargan y pasan a
 
 Correr y ver que falla: todavía no hay historias.
 
-- [ ] **Paso 3: historias.** Una por componente, con los textos de `content/es.ts`. Modelo:
+- [x] **Paso 3: historias.** Una por componente, con los textos de `content/es.ts`. Modelo:
 
 ```tsx
 // components/Button.stories.tsx
@@ -579,8 +584,8 @@ export const Tonal: Story = { args: { variant: 'tonal' } };
 
 El botón de ícono se muestra dentro de `TopBar` y `ThemePicker`, que son los únicos que lo usan.
 
-- [ ] **Paso 4:** agregar en el pie el link a `/storybook/index.html`, que entra en la prueba de links internos.
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: storybook`.
+- [x] **Paso 4:** agregar en el pie el link a `/storybook/index.html`, que entra en la prueba de links internos.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: storybook`.
 
 ---
 
@@ -588,7 +593,7 @@ El botón de ícono se muestra dentro de `TopBar` y `ThemePicker`, que son los �
 
 **Archivos:** crear `lib/metadata.ts`, `app/sitemap.ts`, `app/icon.svg`, `app/global-not-found.tsx`, `public/og-es.png`, `public/og-en.png`, `public/cv/Bautista_Massanti_CV_{ES,EN}.pdf`, `.github/workflows/ci.yml`, `README.md`. Modificar páginas y pruebas.
 
-- [ ] **Paso 1: pruebas que fallan**
+- [x] **Paso 1: pruebas que fallan**
 
 ```ts
 // tests/site.spec.ts, se agrega
@@ -608,7 +613,7 @@ test('404 en los dos idiomas', async ({ page }) => {
 });
 ```
 
-- [ ] **Paso 2: metadatos**
+- [x] **Paso 2: metadatos**
 
 ```ts
 // lib/metadata.ts
@@ -624,8 +629,8 @@ export const pageMetadata = (locale: Locale, title: string, description: string,
 
 Las imágenes para compartir son capturas de 1200 × 630 de la portada de cada idioma.
 
-- [ ] **Paso 3: CV.** Se generan los dos PDF con la plantilla actual, sin teléfono ni referencias. Se extrae el texto de cada PDF para comprobarlo y se miran las páginas.
-- [ ] **Paso 4: integración continua**
+- [x] **Paso 3: CV.** Se generan los dos PDF con la plantilla actual, sin teléfono ni referencias. Se extrae el texto de cada PDF para comprobarlo y se miran las páginas.
+- [x] **Paso 4: integración continua**
 
 ```yaml
 # .github/workflows/ci.yml
@@ -644,7 +649,7 @@ jobs:
       - run: npm test
 ```
 
-- [ ] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: metadata, CV and CI`.
+- [x] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: metadata, CV and CI`.
 
 ---
 
