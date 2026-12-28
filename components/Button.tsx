@@ -7,8 +7,9 @@ type Props = { href: string; variant?: 'filled' | 'tonal'; icon?: IconName; labe
 export function Button({ href, variant = 'filled', icon, label, children }: Props) {
   return (
     <a href={href} className={`${css.button} ${css[variant]}`} aria-label={label}>
+      {icon === 'back' && <Icon name="back" />}
       {children}
-      {icon && <Icon name={icon} />}
+      {icon && icon !== 'back' && <Icon name={icon} />}
     </a>
   );
 }

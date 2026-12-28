@@ -11,4 +11,5 @@ type Story = StoryObj<typeof meta>;
 
 export const Relleno: Story = {};
 export const Tonal: Story = { args: { variant: 'tonal', children: 'CV en PDF' } };
+export const Volver: Story = { args: { variant: 'tonal', children: 'Volver a proyectos', icon: 'back' } };
 export const ConIcono: Story = { name: 'Con ícono', args: { children: 'Ver caso', icon: 'arrow' } };

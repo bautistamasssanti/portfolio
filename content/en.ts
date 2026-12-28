@@ -20,7 +20,7 @@ export const en: Content = {
     projects: 'See projects',
     cv: { label: 'CV as PDF', href: '/cv/Bautista_Massanti_CV_EN.pdf' },
   },
-  projects: { title: 'Projects', readCase: 'Read case', next: 'Next case' },
+  projects: { title: 'Projects', readCase: 'Read case', back: 'Back to projects', others: 'Other cases', previous: 'Previous case', next: 'Next case' },
   cases: {
     'motorsport-stats': {
       title: 'Motorsport Stats',
@@ -48,10 +48,17 @@ export const en: Content = {
           ],
         },
         {
+          title: 'Where the photos come from',
+          body: [
+            'The assignment had one restriction: we could not build a backend. So the app relied on public services, and Jolpica, the API behind the results, has no images.',
+            'I found the way out in its responses. Every driver and team comes with a link to their Wikipedia article, and the app uses it to request the photo straight from the Wikipedia API.',
+          ],
+        },
+        {
           title: 'The bug that showed up by itself',
           body: [
             'A year and a half later I opened the app again: photos did not load and the race screen was stuck on “Loading” forever. My code had not changed.',
-            'I investigated it with Claude Code. Wikipedia, where the photos come from, had started rejecting programs that do not identify themselves. And my screen waited for the photo with no time limit: if it never arrived, nothing else was shown.',
+            'I investigated it with Claude Code. Wikipedia had started rejecting programs that do not identify themselves. And my screen waited for the photo with no time limit: if it never arrived, nothing else was shown.',
             'Another problem came up along the way. Because of two redirects, each data request was really three, and the results API allows four per second. In my test, 8 out of 18 requests failed. With the addresses fixed, none out of 27 did.',
           ],
         },
@@ -192,6 +199,15 @@ export const en: Content = {
       },
     ],
   },
+  certifications: {
+    title: 'Certifications',
+    items: [
+      { ...es.certifications.items[0], detail: 'Google Skills skill badge.' },
+      { ...es.certifications.items[1], detail: 'Google Skills skill badge.' },
+      { ...es.certifications.items[2], detail: 'AWS Academy training badge.' },
+      es.certifications.items[3],
+    ],
+  },
   stack: { title: 'What I work with', items: es.stack.items },
   contact: {
     title: 'Shall we talk?',
@@ -199,7 +215,7 @@ export const en: Content = {
     email: { label: 'Email me', href: es.contact.email.href },
     links: es.contact.links,
     footer: 'Designed in Figma and built with Next.js and Claude Code.',
-    storybook: { label: 'See the components in Storybook (in Spanish)', href: es.contact.storybook.href },
+    storybook: { label: 'See this portfolio’s components in Storybook (in Spanish)', href: es.contact.storybook.href },
   },
   notFound: { line: 'This page does not exist or has moved.', home: 'Go to home' },
   theme: {

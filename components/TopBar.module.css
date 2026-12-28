@@ -49,6 +49,9 @@
   .bar { padding-left: var(--space-4); }
   .name { font-size: 1.125rem; }
 }
-@media (min-width: 700px) {
-  .nav { display: flex; margin-right: auto; }
+@media (min-width: 768px) {
+  .nav { display: flex; position: absolute; left: 50%; translate: -50%; }
+}
+@media (max-width: 899px) {
+  .nav a { padding-inline: var(--space-2); }
 }

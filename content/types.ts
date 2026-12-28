@@ -20,10 +20,11 @@ export type Content = {
   meta: { title: string; description: string };
   nav: { skip: string; label: string; projects: string; experience: string; contact: string; otherLanguage: string };
   hero: { name: string; line: string; projects: string; cv: Link };
-  projects: { title: string; readCase: string; next: string };
+  projects: { title: string; readCase: string; back: string; others: string; previous: string; next: string };
   cases: Record<Slug, Case>;
   more: { title: string; items: Entry[] };
   background: { title: string; items: Entry[] };
+  certifications: { title: string; items: Entry[] };
   stack: { title: string; items: string[] };
   contact: { title: string; line: string; email: Link; links: Link[]; footer: string; storybook: Link };
   notFound: { line: string; home: string };

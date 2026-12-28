@@ -19,7 +19,7 @@ export const es: Content = {
     projects: 'Ver proyectos',
     cv: { label: 'CV en PDF', href: '/cv/Bautista_Massanti_CV_ES.pdf' },
   },
-  projects: { title: 'Proyectos', readCase: 'Ver caso', next: 'Siguiente caso' },
+  projects: { title: 'Proyectos', readCase: 'Ver caso', back: 'Volver a proyectos', others: 'Otros casos', previous: 'Caso anterior', next: 'Siguiente caso' },
   cases: {
     'motorsport-stats': {
       title: 'Motorsport Stats',
@@ -47,10 +47,17 @@ export const es: Content = {
           ],
         },
         {
+          title: 'De dónde salen las fotos',
+          body: [
+            'El trabajo tenía una restricción: no podíamos armar un backend. La app dependía entonces de servicios públicos, y Jolpica, la API de donde salen los resultados, no tiene imágenes.',
+            'Mirando sus respuestas encontré la salida. Cada piloto y cada equipo traen el link a su artículo de Wikipedia, y con ese dato la app le pide la foto directamente a la API de Wikipedia.',
+          ],
+        },
+        {
           title: 'El bug que apareció solo',
           body: [
             'Un año y medio después volví a abrir la app: las fotos no cargaban y la pantalla de la carrera quedaba en “Loading” para siempre. Mi código no había cambiado.',
-            'Lo investigué con Claude Code. Wikipedia, de donde salen las fotos, había empezado a rechazar a los programas que no se identifican. Y mi pantalla esperaba la foto sin límite de tiempo: si no llegaba, no mostraba nada más.',
+            'Lo investigué con Claude Code. Wikipedia había empezado a rechazar a los programas que no se identifican. Y mi pantalla esperaba la foto sin límite de tiempo: si no llegaba, no mostraba nada más.',
             'En el camino apareció otro problema. Por dos redirecciones, cada pedido de datos eran en realidad tres, y la API de resultados permite cuatro por segundo. En mi prueba fallaban 8 de 18 pedidos. Con las direcciones corregidas no falló ninguno de 27.',
           ],
         },
@@ -193,6 +200,30 @@ export const es: Content = {
       },
     ],
   },
+  certifications: {
+    title: 'Certificaciones',
+    items: [
+      {
+        title: 'Develop Serverless Applications on Cloud Run',
+        detail: 'Skill badge de Google Skills.',
+        date: '2026',
+        href: 'https://www.credly.com/badges/efbba32f-9783-4e57-ad39-9c3832541c4b/public_url',
+      },
+      {
+        title: 'Build a Secure Google Cloud Network',
+        detail: 'Skill badge de Google Skills.',
+        date: '2026',
+        href: 'https://www.credly.com/badges/62afc32a-5563-4fc2-8f98-c948f9ecc6fc/public_url',
+      },
+      {
+        title: 'Cloud Architecting',
+        detail: 'Training badge de AWS Academy.',
+        date: '2025',
+        href: 'https://www.credly.com/badges/9b509a22-d5e8-44ee-850c-727d1f146699/public_url',
+      },
+      { title: 'Certificate of Proficiency in English (C2)', detail: 'Cambridge English.', date: '2019' },
+    ],
+  },
   stack: {
     title: 'Con qué trabajo',
     items: [
@@ -209,7 +240,7 @@ export const es: Content = {
       { label: 'GitHub', href: 'https://github.com/bautistamasssanti' },
     ],
     footer: 'Diseñado en Figma y construido con Next.js y Claude Code.',
-    storybook: { label: 'Ver los componentes en Storybook', href: '/storybook/index.html' },
+    storybook: { label: 'Ver los componentes de este portfolio en Storybook', href: '/storybook/index.html' },
   },
   notFound: { line: 'Esta página no existe o cambió de lugar.', home: 'Ir al inicio' },
   theme: {

@@ -11,12 +11,17 @@ import page from './Page.module.css';
 export function Case({ locale, slug }: { locale: Locale; slug: Slug }) {
   const { cases, projects } = getContent(locale);
   const { title, summary, tags, links, facts, sections, image } = cases[slug];
-  const next = slugs[(slugs.indexOf(slug) + 1) % slugs.length];
+  const at = (step: number) => slugs[(slugs.indexOf(slug) + step + slugs.length) % slugs.length];
+  const siblings = [
+    { label: projects.previous, slug: at(-1), icon: 'back' },
+    { label: projects.next, slug: at(1), icon: 'arrow' },
+  ] as const;
   return (
     <>
       <TopBar locale={locale} alternate={routes[other(locale)].project(slug)} />
       <main id="content" tabIndex={-1}>
         <Landscape compact>
+          <div className={css.back}><Button href={`${routes[locale].home}#projects`} variant="tonal" icon="back">{projects.back}</Button></div>
           <h1 className={css.title}>{title}</h1>
           <p className={page.line}>{summary}</p>
           <div className={css.tags}><Chips items={tags} /></div>
@@ -39,9 +44,13 @@ export function Case({ locale, slug }: { locale: Locale; slug: Slug }) {
                   {section.body.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
                 </section>
               ))}
-              <nav className={css.next} aria-label={projects.next}>
-                <p>{projects.next}</p>
-                <Button href={routes[locale].project(next)} variant="tonal" icon="arrow">{cases[next].title}</Button>
+              <nav className={css.siblings} aria-label={projects.others}>
+                {siblings.map(({ label, slug, icon }) => (
+                  <div key={label}>
+                    <p>{label}</p>
+                    <Button href={routes[locale].project(slug)} variant="tonal" icon={icon} label={`${label}: ${cases[slug].title}`}>{cases[slug].title}</Button>
+                  </div>
+                ))}
               </nav>
             </article>
           </div>

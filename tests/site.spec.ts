@@ -65,6 +65,27 @@ for (const slug of slugs)
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   });
 
+test('un caso permite volver a proyectos y pasar al anterior y al siguiente', async ({ page }) => {
+  await page.goto('/proyectos/zelmichat');
+  await page.getByRole('link', { name: 'Caso anterior: Motorsport Stats' }).click();
+  await expect(page).toHaveURL('/proyectos/motorsport-stats');
+  await page.getByRole('link', { name: 'Siguiente caso: ZelmiChat' }).click();
+  await expect(page).toHaveURL('/proyectos/zelmichat');
+  await page.getByRole('link', { name: 'Volver a proyectos' }).click();
+  await expect(page).toHaveURL('/#projects');
+  await expect(page.locator('#projects')).toBeInViewport();
+});
+
+test('las secciones quedan centradas en la barra', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [768, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const [bar, nav, name] = await Promise.all(['header', 'header nav', 'header > a'].map(async s => (await page.locator(s).first().boundingBox())!));
+    expect(Math.abs(nav.x + nav.width / 2 - (bar.x + bar.width / 2)), `a ${width} px`).toBeLessThan(1);
+    expect(nav.x, `a ${width} px`).toBeGreaterThan(name.x + name.width);
+  }
+});
+
 test('las imágenes cargan', async ({ page }) => {
   await page.goto('/proyectos/motorsport-stats');
   const image = page.locator('main img');
