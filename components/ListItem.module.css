@@ -1,0 +1,28 @@
+.item {
+  position: relative;
+  display: grid;
+  grid-template: 'date icon' auto 'title icon' auto 'detail icon' auto / 1fr auto;
+  align-items: center;
+  row-gap: var(--space-1);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container);
+  transition: border-radius var(--dur-fast) var(--ease-fast), background-color var(--dur-effects) var(--ease-effects);
+}
+.item h3 { grid-area: title; font: var(--type-title-l); }
+.item p { grid-area: detail; color: var(--color-on-surface-variant); }
+.date { grid-area: date; color: var(--color-on-surface-variant); font: var(--type-label-m); }
+.item svg { grid-area: icon; margin-left: var(--space-6); }
+
+/* El link ocupa todo el ítem. */
+.item a { color: inherit; text-decoration: none; }
+.item a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.item a:focus-visible { outline: none; }
+.item:has(a:focus-visible) { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.item:has(a):hover { background-color: var(--color-surface-container-high); }
+.item:has(a):active { border-radius: var(--radius-xl); }
+
+@media (min-width: 700px) {
+  .item { grid-template: 'title date icon' auto 'detail date icon' auto / 1fr auto auto; }
+  .date { margin-left: var(--space-6); }
+}
