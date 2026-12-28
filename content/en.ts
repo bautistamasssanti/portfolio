@@ -195,7 +195,7 @@ export const en: Content = {
     items: [
       {
         title: 'What if Formula 1 awarded different points?',
-        detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study. Group work with Marcos Lambertini.',
+        detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study. Group work with Marcos Lambertini. The slides are a modified version: photos and logos were replaced with illustrations to respect copyright.',
         date: '2024',
         link: { label: 'View slides (PDF, in Spanish)', href: '/slides/formula-1.pdf' },
       },

@@ -196,7 +196,7 @@ export const es: Content = {
     items: [
       {
         title: '¿Y si la Fórmula 1 repartiera otros puntos?',
-        detail: 'Campeonatos recalculados con tres sistemas de puntaje en Power BI, con el Senna contra Prost de 1988 como caso. En grupo con Marcos Lambertini.',
+        detail: 'Campeonatos recalculados con tres sistemas de puntaje en Power BI, con el Senna contra Prost de 1988 como caso. En grupo con Marcos Lambertini. La presentación es una versión modificada: las fotos y los logos se reemplazaron por ilustraciones para respetar los derechos de autor.',
         date: '2024',
         link: { label: 'Ver presentación (PDF)', href: '/slides/formula-1.pdf' },
       },
