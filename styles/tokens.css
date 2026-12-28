@@ -1,0 +1,148 @@
+/* Valores del archivo de Figma. Colores: algoritmo de Material 3 (TonalSpot, spec 2025). */
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-2xl: 48px;
+  --radius-full: 999px;
+
+  /* Tamaño/interlineado: 96/100, 57/64, 44/46, 32/40, 22/28, 18/28, 16/24, 16/24 y 14/20 px. */
+  --type-display-xl: 800 6rem/1.042 var(--font);
+  --type-display-l: 800 3.5625rem/1.123 var(--font);
+  --type-display-m: 800 2.75rem/1.045 var(--font);
+  --type-headline-l: 800 2rem/1.25 var(--font);
+  --type-title-l: 600 1.375rem/1.273 var(--font);
+  --type-body-l: 400 1.125rem/1.556 var(--font);
+  --type-body-m: 400 1rem/1.5 var(--font);
+  --type-label-l: 600 1rem/1.5 var(--font);
+  --type-label-m: 500 0.875rem/1.429 var(--font);
+
+  /* Resortes de Material 3 Expressive (amortiguación/rigidez): 0.6/800, 0.8/380 y 1/1600. */
+  --ease-fast: linear(0, 0.071, 0.235, 0.435, 0.631, 0.8, 0.929, 1.017, 1.069, 1.092, 1.094, 1.083, 1.065, 1.046, 1.028, 1.014, 1.003, 0.996, 0.992, 0.991, 0.991, 0.993, 0.995, 0.996, 1);
+  --dur-fast: 347ms;
+  --ease-spatial: linear(0, 0.047, 0.155, 0.291, 0.432, 0.563, 0.677, 0.771, 0.846, 0.903, 0.945, 0.974, 0.994, 1.005, 1.012, 1.015, 1.015, 1.014, 1.012, 1.01, 1.008, 1.006, 1.004, 1.003, 1);
+  --dur-spatial: 411ms;
+  --ease-effects: linear(0, 0.049, 0.157, 0.284, 0.41, 0.525, 0.623, 0.705, 0.771, 0.824, 0.866, 0.898, 0.923, 0.942, 0.957, 0.968, 0.976, 0.982, 0.987, 0.99, 0.993, 0.995, 0.996, 0.997, 1);
+  --dur-effects: 211ms;
+
+  /* Sin light-dark(), queda Petróleo claro. */
+  --color-primary: #1b696f;
+  --color-on-primary: #e8fdff;
+  --color-primary-container: #a8eef6;
+  --color-on-primary-container: #005b62;
+  --color-secondary-container: #cce8ea;
+  --color-on-secondary-container: #3d5659;
+  --color-tertiary-container: #b4d8fa;
+  --color-on-tertiary-container: #284c68;
+  --color-surface: #f6fafa;
+  --color-surface-container: #e7eff0;
+  --color-surface-container-high: #e1eaeb;
+  --color-on-surface: #2a3435;
+  --color-on-surface-variant: #566162;
+  --color-outline: #727d7e;
+  --color-outline-variant: #a9b4b5;
+  --color-sky-1: #b1f7fe;
+  --color-sky-2: #dffcff;
+  --color-hill-1: #92d8df;
+  --color-hill-2: #76bcc3;
+  --color-hill-3: #569ba2;
+  --color-hill-4: #317a80;
+  --color-hill-5: #005960;
+}
+
+@supports (color: light-dark(red, red)) {
+  :root { color-scheme: light dark; }
+  [data-theme='light'] { color-scheme: light; }
+  [data-theme='dark'] { color-scheme: dark; }
+
+  [data-palette='petroleo'] {
+    --color-primary: light-dark(#1b696f, #9ccfd5);
+    --color-on-primary: light-dark(#e8fdff, #0d474c);
+    --color-primary-container: light-dark(#a8eef6, #255a5f);
+    --color-on-primary-container: light-dark(#005b62, #b8ecf2);
+    --color-secondary-container: light-dark(#cce8ea, #273f42);
+    --color-on-secondary-container: light-dark(#3d5659, #aac4c7);
+    --color-tertiary-container: light-dark(#b4d8fa, #b4d8fa);
+    --color-on-tertiary-container: light-dark(#284c68, #284c68);
+    --color-surface: light-dark(#f6fafa, #0a0f10);
+    --color-surface-container: light-dark(#e7eff0, #131b1c);
+    --color-surface-container-high: light-dark(#e1eaeb, #192122);
+    --color-on-surface: light-dark(#2a3435, #dde7e8);
+    --color-on-surface-variant: light-dark(#566162, #a2adae);
+    --color-outline: light-dark(#727d7e, #6d7778);
+    --color-outline-variant: light-dark(#a9b4b5, #3f4a4b);
+    --color-sky-1: light-dark(#b1f7fe, #002427);
+    --color-sky-2: light-dark(#dffcff, #004045);
+    --color-hill-1: light-dark(#92d8df, #285c61);
+    --color-hill-2: light-dark(#76bcc3, #134c50);
+    --color-hill-3: light-dark(#569ba2, #003b40);
+    --color-hill-4: light-dark(#317a80, #002d31);
+    --color-hill-5: light-dark(#005960, #002022);
+  }
+
+  [data-palette='papaya'] {
+    --color-primary: light-dark(#8a5034, #f8b89c);
+    --color-on-primary: light-dark(#fff7f5, #603521);
+    --color-primary-container: light-dark(#fbaf8d, #754731);
+    --color-on-primary-container: light-dark(#602f15, #ffdcce);
+    --color-secondary-container: light-dark(#ffdbcc, #503529);
+    --color-on-secondary-container: light-dark(#694b3e, #dfb7a6);
+    --color-tertiary-container: light-dark(#fbe09b, #fbe09b);
+    --color-on-tertiary-container: light-dark(#625019, #625019);
+    --color-surface: light-dark(#fff8f6, #130d0a);
+    --color-surface-container: light-dark(#feeae2, #211713);
+    --color-surface-container-high: light-dark(#f9e4db, #281d18);
+    --color-on-surface: light-dark(#3e2f29, #f9e1d7);
+    --color-on-surface-variant: light-dark(#6d5b54, #bca79e);
+    --color-outline: light-dark(#8a776f, #84726a);
+    --color-outline-variant: light-dark(#c3ada5, #54453e);
+    --color-sky-1: light-dark(#ffe6dc, #381604);
+    --color-sky-2: light-dark(#fff4f1, #572e1a);
+    --color-hill-1: light-dark(#ffbda0, #784933);
+    --color-hill-2: light-dark(#e99f7e, #653924);
+    --color-hill-3: light-dark(#c48061, #522a16);
+    --color-hill-4: light-dark(#9e6043, #421e0b);
+    --color-hill-5: light-dark(#784227, #331202);
+  }
+
+  [data-palette='bosque'] {
+    --color-primary: light-dark(#43683d, #afcfa6);
+    --color-on-primary: light-dark(#eaffe1, #2b4727);
+    --color-primary-container: light-dark(#c3eeb8, #3d5938);
+    --color-on-primary-container: light-dark(#365a31, #cbedc1);
+    --color-secondary-container: light-dark(#d6e8ce, #313f2d);
+    --color-on-secondary-container: light-dark(#465642, #b3c4ac);
+    --color-tertiary-container: light-dark(#f8f8b3, #efefab);
+    --color-on-tertiary-container: light-dark(#5d5e29, #585925);
+    --color-surface: light-dark(#f8faf2, #0c0f0b);
+    --color-surface-container: light-dark(#ebefe4, #161b14);
+    --color-surface-container-high: light-dark(#e5eade, #1c211a);
+    --color-on-surface: light-dark(#2e342b, #e1e8da);
+    --color-on-surface-variant: light-dark(#5a6157, #a6ada1);
+    --color-outline: light-dark(#767d72, #71776c);
+    --color-outline-variant: light-dark(#adb4a8, #434a40);
+    --color-sky-1: light-dark(#cbf7c0, #0a2509);
+    --color-sky-2: light-dark(#e1ffd7, #253f21);
+    --color-hill-1: light-dark(#add7a3, #405c3a);
+    --color-hill-2: light-dark(#92bb89, #304b2b);
+    --color-hill-3: light-dark(#739b6b, #203b1d);
+    --color-hill-4: light-dark(#53794c, #132e11);
+    --color-hill-5: light-dark(#34592f, #062106);
+  }
+}
+
+/* Color de origen de cada paleta, para las muestras del selector. */
+[data-palette='petroleo'] { --color-seed: #00727a; }
+[data-palette='papaya'] { --color-seed: #f26b1d; }
+[data-palette='bosque'] { --color-seed: #3f7d3a; }
