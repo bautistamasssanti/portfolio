@@ -28,3 +28,5 @@ npm test           # compila y corre todas las pruebas
 | `docs/superpowers/` | La spec y el plan con los que se construyó |
 
 Diseñado en Figma y construido con [Claude Code](https://claude.com/claude-code).
+
+Íconos: [Material Symbols](https://github.com/google/material-design-icons), de Google, con licencia Apache 2.0.
