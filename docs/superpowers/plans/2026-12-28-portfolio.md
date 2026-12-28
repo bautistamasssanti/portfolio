@@ -6,7 +6,7 @@
 
 **Arquitectura:** Next.js con App Router y dos layouts raíz, uno por idioma. Las rutas son archivos mínimos que llaman a vistas compartidas (`views/`), que reciben el idioma y leen los textos de `content/`. Todo color, espacio y resorte vive en `styles/tokens.css`. El único componente de cliente es el selector de paleta.
 
-**Tecnologías:** Next.js 16.5, React 19, TypeScript 5, CSS Modules, Playwright y axe.
+**Tecnologías:** Next.js 16.5, React 19, TypeScript 5, CSS Modules, Storybook 11, Playwright y axe.
 
 **Spec:** `docs/superpowers/specs/2026-12-28-portfolio-design.md`
 
@@ -24,16 +24,18 @@
 ## Archivos
 
 ```
-app/(es)/layout.tsx, page.tsx, proyectos/[slug]/page.tsx, sistema/page.tsx
-app/(en)/en/layout.tsx, page.tsx, projects/[slug]/page.tsx, system/page.tsx
+app/(es)/layout.tsx, page.tsx, proyectos/[slug]/page.tsx
+app/(en)/en/layout.tsx, page.tsx, projects/[slug]/page.tsx
 app/global-not-found.tsx, sitemap.ts, icon.svg
-views/Home.tsx, Case.tsx, System.tsx        páginas completas, sin textos propios
+views/Home.tsx, Case.tsx                    páginas completas, sin textos propios
 components/Shell.tsx                        <html>, fuente, script de tema
-components/TopBar, ThemePicker, Button, Chip, ProjectCard, ListItem, Landscape  (.tsx + .module.css)
+components/TopBar, ThemePicker, Button, Chip, ProjectCard, ListItem, Landscape  (.tsx + .module.css + .stories.tsx)
+.storybook/main.ts, preview.tsx             catálogo
+components/Foundations.stories.tsx          color, tipografía, espacio y movimiento
 content/types.ts, es.ts, en.ts, index.ts    textos y datos
 lib/theme.ts, routes.ts, landscape.ts, metadata.ts
 styles/tokens.css, global.css
-tests/site.spec.ts, theme.spec.ts, a11y.spec.ts
+tests/site.spec.ts, theme.spec.ts, a11y.spec.ts, storybook.spec.ts
 ```
 
 ---
@@ -42,7 +44,7 @@ tests/site.spec.ts, theme.spec.ts, a11y.spec.ts
 
 **Archivos:** crear `package.json`, `next.config.ts`, `tsconfig.json`, `.gitignore`, `playwright.config.ts`, `content/*`, `lib/routes.ts`, `components/Shell.tsx`, `views/Home.tsx`, layouts y páginas de inicio, `tests/site.spec.ts`.
 
-**Produce:** `Locale`, `Slug`, `Content`, `getContent(locale): Content`, `routes[locale].home | .system | .project(slug)`, `<Shell locale>`.
+**Produce:** `Locale`, `Slug`, `Content`, `getContent(locale): Content`, `routes[locale].home | .project(slug)`, `<Shell locale>`.
 
 - [ ] **Paso 1: proyecto base**
 
@@ -117,9 +119,8 @@ export type Content = {
   more: { title: string; items: Entry[] };
   background: { title: string; items: Entry[] };
   stack: { title: string; items: string[] };
-  contact: { title: string; line: string; links: Link[]; footer: string };
+  contact: { title: string; line: string; links: Link[]; footer: string; storybook: string };
   theme: { open: string; palette: string; mode: string; palettes: Record<'petroleo' | 'papaya' | 'bosque', string>; modes: Record<'system' | 'light' | 'dark', string> };
-  system: { title: string; intro: string; color: string; type: string; space: string; motion: string; components: string };
 };
 ```
 
@@ -136,9 +137,9 @@ export * from './types';
 // lib/routes.ts
 import type { Locale, Slug } from '@/content';
 export const routes = {
-  es: { home: '/', system: '/sistema', project: (s: Slug) => `/proyectos/${s}` },
-  en: { home: '/en', system: '/en/system', project: (s: Slug) => `/en/projects/${s}` },
-} satisfies Record<Locale, { home: string; system: string; project: (s: Slug) => string }>;
+  es: { home: '/', project: (s: Slug) => `/proyectos/${s}` },
+  en: { home: '/en', project: (s: Slug) => `/en/projects/${s}` },
+} satisfies Record<Locale, { home: string; project: (s: Slug) => string }>;
 export const other = (l: Locale): Locale => (l === 'es' ? 'en' : 'es');
 ```
 
@@ -470,13 +471,107 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
 ---
 
-### Tarea 6: página del design system
+### Tarea 6: Storybook
 
-**Archivos:** crear `views/System.tsx` y su CSS, `app/(es)/sistema/page.tsx`, `app/(en)/en/system/page.tsx`. Modificar pruebas y el pie del inicio, que enlaza a la página.
+**Archivos:** crear `.storybook/main.ts`, `.storybook/preview.tsx`, `components/*.stories.tsx`, `components/Foundations.stories.tsx`, `tests/storybook.spec.ts`. Modificar `package.json`, `.gitignore`, `next.config.ts` y el pie del inicio.
 
-- [ ] **Paso 1:** agregar `/sistema` a `pages` en `a11y.spec.ts`, y `/sistema` y `/en/system` a la prueba de desborde. Correr y ver que fallan.
-- [ ] **Paso 2:** implementar cinco secciones: color (muestra, nombre de la variable y su par de texto), tipografía (nueve estilos), espacio y forma, movimiento (tres muestras que se mueven al enfocar o pasar el cursor) y componentes reales importados, no copias.
-- [ ] **Paso 3:** `npm run typecheck && npm test`. Commit `feat: design system page`.
+**Consume:** componentes, `styles/tokens.css`, `palettes`. **Produce:** catálogo estático en `public/storybook`, servido en `/storybook`.
+
+- [ ] **Paso 1: instalar y configurar**
+
+```bash
+npm i -D storybook@11.1.2 @storybook/nextjs-vite@11.1.2 @storybook/addon-a11y@11.1.2 vite@8
+npm pkg set scripts.storybook="storybook dev -p 6006" scripts.build="storybook build --quiet -o public/storybook && next build"
+echo "public/storybook/" >> .gitignore
+```
+
+```ts
+// .storybook/main.ts
+import type { StorybookConfig } from '@storybook/nextjs-vite';
+export default {
+  stories: ['../components/**/*.stories.tsx'],
+  addons: ['@storybook/addon-a11y'],
+  framework: '@storybook/nextjs-vite',
+} satisfies StorybookConfig;
+```
+
+```tsx
+// .storybook/preview.tsx
+import type { Preview } from '@storybook/nextjs-vite';
+import { Roboto_Flex } from 'next/font/google';
+import { palettes } from '../lib/theme';
+import '../styles/tokens.css';
+import '../styles/global.css';
+const font = Roboto_Flex({ subsets: ['latin'], axes: ['opsz'], variable: '--font' });
+export default {
+  globalTypes: {
+    palette: { description: 'Paleta', toolbar: { icon: 'paintbrush', items: [...palettes], dynamicTitle: true } },
+    mode: { description: 'Modo', toolbar: { icon: 'mirror', items: ['light', 'dark'], dynamicTitle: true } },
+  },
+  initialGlobals: { palette: 'petroleo', mode: 'light' },
+  decorators: [(Story, { globals }) => {
+    const d = document.documentElement;
+    d.dataset.js = ''; d.dataset.palette = globals.palette; d.dataset.theme = globals.mode; d.classList.add(font.variable);
+    return <Story />;
+  }],
+} satisfies Preview;
+```
+
+```ts
+// next.config.ts, se agrega
+redirects: async () => [{ source: '/storybook', destination: '/storybook/index.html', permanent: false }],
+```
+
+- [ ] **Paso 2: prueba que recorre todas las historias**
+
+```ts
+// tests/storybook.spec.ts
+import AxeBuilder from '@axe-core/playwright';
+import { expect, test } from '@playwright/test';
+for (const mode of ['light', 'dark']) test(`todas las historias cargan y pasan axe en ${mode}`, async ({ page, request }) => {
+  test.setTimeout(90_000);
+  const { entries } = await (await request.get('/storybook/index.json')).json();
+  const ids = Object.values(entries as Record<string, { id: string; type: string }>).filter(e => e.type === 'story').map(e => e.id);
+  expect(ids.length).toBeGreaterThanOrEqual(12);
+  for (const id of ids) await test.step(id, async () => {
+    await page.goto(`/storybook/iframe.html?id=${id}&viewMode=story&globals=mode:${mode}`);
+    await expect(page.locator('#storybook-root > *').first()).toBeVisible();
+    await expect(page.locator('body')).not.toHaveClass(/sb-show-errordisplay/);
+    expect.soft((await new AxeBuilder({ page }).include('#storybook-root').analyze()).violations, id).toEqual([]);
+  });
+});
+```
+
+Correr y ver que falla: todavía no hay historias.
+
+- [ ] **Paso 3: historias.** Una por componente, con los textos de `content/es.ts`. Modelo:
+
+```tsx
+// components/Button.stories.tsx
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { Button } from './Button';
+const meta = { title: 'Componentes/Botón', component: Button, args: { href: '#', children: 'Ver proyectos', variant: 'filled' } } satisfies Meta<typeof Button>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const Relleno: Story = {};
+export const Tonal: Story = { args: { variant: 'tonal' } };
+```
+
+| Archivo | Historias |
+|---|---|
+| Button | Relleno, Tonal, con ícono |
+| Chip | Chip |
+| ProjectCard | Motorsport Stats, ZelmiChat |
+| ListItem | Con link, Sin link |
+| ThemePicker | Cerrado, Abierto |
+| TopBar | Barra superior, a ancho de celular y de escritorio |
+| Landscape | Paisaje |
+| Foundations | Color (muestra, variable y par de texto), Tipografía, Espacio y forma, Movimiento |
+
+El botón de ícono se muestra dentro de `TopBar` y `ThemePicker`, que son los únicos que lo usan.
+
+- [ ] **Paso 4:** agregar en el pie el link a `/storybook/index.html`, que entra en la prueba de links internos.
+- [ ] **Paso 5:** `npm run typecheck && npm test`. Commit `feat: storybook`.
 
 ---
 
@@ -488,13 +583,13 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
 ```ts
 // tests/site.spec.ts, se agrega
-const all = [['/', '/en'], ['/sistema', '/en/system'], ...slugs.map(s => [`/proyectos/${s}`, `/en/projects/${s}`])].flat();
+const all = [['/', '/en'], ...slugs.map(s => [`/proyectos/${s}`, `/en/projects/${s}`])].flat();
 for (const path of all) test(`${path}: metadatos, links internos y sin teléfonos`, async ({ page, request }) => {
   await page.goto(path);
   await expect(page.locator('meta[name=description]')).toHaveAttribute('content', /.{40,}/);
   await expect(page.locator('link[rel=alternate][hreflang]')).toHaveCount(2);
   expect(await page.content()).not.toMatch(/\+?54[\s)]*9?[\s-]*11[\s-]*\d{4}/);
-  const hrefs = await page.locator('a[href^="/"]').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).pathname));
+  const hrefs = await page.locator('a[href^="/"]').evaluateAll(as => as.map(a => (a as HTMLAnchorElement).pathname)) // incluye /storybook/index.html;
   for (const h of new Set(hrefs)) expect((await request.get(h)).status(), h).toBe(200);
 });
 test('404 en los dos idiomas', async ({ page }) => {

@@ -15,9 +15,9 @@ Un link para CVs y formularios que muestre trabajo propio, no solo repos. La pá
 
 ## 2. Alcance
 
-**Primera versión:** inicio, tres casos, página del design system, dos idiomas, cambio de paleta y modo, CV descargable.
+**Primera versión:** inicio, tres casos, Storybook público del design system, dos idiomas, cambio de paleta y modo, CV descargable.
 
-**Afuera:** blog, CMS, base de datos, formulario de contacto, analítica, Storybook y elección libre de color (idea para después de publicar).
+**Afuera:** blog, CMS, base de datos, formulario de contacto, analítica y elección libre de color (idea para después de publicar).
 
 **Privacidad:** el repo es público. Ni el sitio, ni los PDF, ni el código, ni estos documentos incluyen teléfono, datos de otras personas o proyectos que no son públicos. La lista concreta se guarda fuera del repo.
 
@@ -27,7 +27,7 @@ Un link para CVs y formularios que muestre trabajo propio, no solo repos. La pá
 |---|---|---|
 | Inicio | `/` | `/en` |
 | Caso | `/proyectos/[slug]` | `/en/projects/[slug]` |
-| Design system | `/sistema` | `/en/system` |
+| Storybook | `/storybook` | el mismo |
 | 404 | en los dos idiomas | la misma |
 
 Slugs, iguales en ambos idiomas: `motorsport-stats`, `zelmichat`, `portfolio`.
@@ -50,8 +50,8 @@ Una columna de lectura con: título, resumen, ficha (rol, fechas, equipo, tecnol
 - **ZelmiChat:** chat principal, cambio de conversación y back-office, en un equipo de 2 frontend y 4 backend. Se aclara que fue un proyecto con una empresa real dentro de la materia Laboratorio III (Universidad Austral). Componentes compuestos, Context y Hooks, diseño adaptable. Texto y link a zelmiralearning.com, sin capturas.
 - **Este portfolio:** del Figma al código. Variables, paletas, paisaje y accesibilidad. Se aclara qué hizo Bautista y qué se construyó con Claude Code.
 
-### Design system
-Muestra color, tipografía, espacio y forma, movimiento y componentes reales de la página, con la paleta y el modo activos.
+### Storybook
+El catálogo público del design system, en español. Una historia por componente con sus variantes y estados, más "Fundamentos": color, tipografía, espacio y forma, y movimiento. La barra permite cambiar paleta y modo, y cada historia muestra el control de accesibilidad. Se publica con el sitio y se enlaza desde el pie y desde el caso de este portfolio.
 
 ## 4. Diseño
 
@@ -79,7 +79,7 @@ Muestra color, tipografía, espacio y forma, movimiento y componentes reales de 
 
 ## 5. Técnica
 
-- **Next.js (App Router), TypeScript y CSS Modules.** Todas las páginas se generan al compilar. Sin dependencias de ejecución aparte de Next y React.
+- **Next.js (App Router), TypeScript y CSS Modules.** Todas las páginas se generan al compilar. Sin dependencias de ejecución aparte de Next y React. Storybook es solo de desarrollo: no suma peso a las páginas.
 - **Dos layouts raíz**, uno por idioma, para que `<html lang>` sea correcto desde el servidor.
 - **Componentes de servidor por defecto.** El único de cliente es el selector de paleta.
 
@@ -88,7 +88,8 @@ Muestra color, tipografía, espacio y forma, movimiento y componentes reales de 
 | `content/es.ts`, `content/en.ts` | Todos los textos y datos. Comparten un tipo: si falta una traducción, no compila |
 | `styles/tokens.css` | Colores de las tres paletas, espacio, radios, tipografía y resortes |
 | `lib/theme.ts` | Valores válidos, script inicial y guardado de la elección |
-| `components/` | Los siete componentes y el paisaje, cada uno con su CSS |
+| `components/` | Los siete componentes y el paisaje, cada uno con su CSS y su historia |
+| `.storybook/` | Configuración del catálogo. Usa los mismos tokens y componentes que el sitio |
 | `app/` | Rutas y metadatos. Sin textos ni colores propios |
 
 - **Idiomas:** el botón de idioma es un link a la misma página en el otro idioma. Sin redirección automática según el navegador.
@@ -100,7 +101,7 @@ Muestra color, tipografía, espacio y forma, movimiento y componentes reales de 
 
 Playwright con axe, contra la versión de producción:
 1. Todas las páginas responden en los dos idiomas, con `lang` correcto y sin errores en consola.
-2. axe sin faltas en inicio, un caso y `/sistema`, en las seis combinaciones de paleta y modo.
+2. axe sin faltas en inicio y un caso, en las seis combinaciones de paleta y modo, y en cada historia de Storybook en claro y oscuro.
 3. La elección de paleta y modo sobrevive a una recarga. El modo sistema sigue al dispositivo.
 4. Sin desborde horizontal a 320, 390, 768 y 1440 px.
 5. Con movimiento reducido, el paisaje no se anima.
