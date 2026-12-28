@@ -1,0 +1,24 @@
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+
+html { scroll-padding-top: 100px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+  font: var(--type-body-m);
+}
+main { background: var(--color-surface); }
+main:focus { outline: none; }
+
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+ul { padding: 0; list-style: none; }
+svg { display: block; flex: none; }
+
+:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation: none !important; transition: none !important; }
+}
