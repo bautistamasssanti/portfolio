@@ -171,13 +171,39 @@ export const es: Content = {
         href: 'https://github.com/aseca-group',
       },
       {
+        title: 'Concurrencia en Rust',
+        detail: 'Un pool de hilos y dos colas, con y sin bloqueos. La segunda fue más rápida en 20 de 21 mediciones.',
+        date: '2025',
+      },
+      {
         title: 'Motor de juegos de mesa',
         detail: 'Un motor de reglas en Java que corre cuatro variantes de ajedrez y damas.',
         date: '2023',
         href: 'https://github.com/bautistamasssanti/chess-app',
       },
+      {
+        title: 'Bid4Wheels',
+        detail: 'Subastas de autos en React con Redux Toolkit: el inicio, el perfil y la pantalla de subasta ganada.',
+        date: '2023',
+        href: 'https://github.com/Bid4Wheels',
+      },
       { title: 'PicknDrive', detail: 'App de alquiler de autos. Coordiné a cuatro desarrolladores como PM y QA.', date: '2025' },
       { title: 'WallEats', detail: 'App de comida diseñada en equipo en Figma: investigación, pantallas y componentes.', date: '2024' },
+    ],
+  },
+  data: {
+    title: 'Análisis de datos',
+    items: [
+      {
+        title: '¿Y si la Fórmula 1 repartiera otros puntos?',
+        detail: 'Campeonatos recalculados con tres sistemas de puntaje en Power BI, con el Senna contra Prost de 1988 como caso.',
+        date: '2024',
+      },
+      {
+        title: 'Encuesta Nacional de Uso del Tiempo',
+        detail: 'De los jóvenes que no estudiaron ni trabajaron en un empleo el día relevado, 8 de cada 10 hicieron trabajo no pago, sobre todo en su casa. Con Python y pandas.',
+        date: '2024',
+      },
     ],
   },
   background: {
@@ -228,7 +254,7 @@ export const es: Content = {
     title: 'Con qué trabajo',
     items: [
       'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'Sass', 'Tailwind', 'Storybook', 'Cypress', 'Playwright',
-      'Kotlin', 'Jetpack Compose', 'Figma', 'Claude Code',
+      'Kotlin', 'Jetpack Compose', 'Python', 'Power BI', 'Figma', 'Claude Code',
     ],
   },
   contact: {

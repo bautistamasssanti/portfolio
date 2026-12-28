@@ -10,7 +10,7 @@ import { other, routes } from '@/lib/routes';
 import css from './Page.module.css';
 
 export function Home({ locale }: { locale: Locale }) {
-  const { hero, projects, cases, more, background, certifications, stack, contact } = getContent(locale);
+  const { hero, projects, cases, more, data, background, certifications, stack, contact } = getContent(locale);
   return (
     <>
       <TopBar locale={locale} alternate={routes[other(locale)].home} />
@@ -35,6 +35,10 @@ export function Home({ locale }: { locale: Locale }) {
           <section>
             <h2>{more.title}</h2>
             <ul className={css.list}>{more.items.map(entry => <ListItem key={entry.title} entry={entry} />)}</ul>
+          </section>
+          <section>
+            <h2>{data.title}</h2>
+            <ul className={css.list}>{data.items.map(entry => <ListItem key={entry.title} entry={entry} />)}</ul>
           </section>
           <section id="experience">
             <h2>{background.title}</h2>

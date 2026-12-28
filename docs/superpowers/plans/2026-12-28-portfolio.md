@@ -50,6 +50,7 @@ tests/site.spec.ts, theme.spec.ts, a11y.spec.ts, storybook.spec.ts
 - `links` del caso es una lista: el primero también va en la tarjeta. El pie vive en `Footer`.
 - La portada de las páginas internas es `Landscape` con `compact`. El fundido entre páginas usa `@view-transition`, sin JavaScript.
 - La prueba de desborde mide los cuatro anchos en una sola carga por página.
+- El inicio suma las secciones de análisis de datos y certificaciones, y dos proyectos más (Rust y Bid4Wheels).
 - El código vigente es el del repo: los bloques de abajo son el punto de partida.
 
 ---

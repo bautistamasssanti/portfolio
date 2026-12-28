@@ -5,7 +5,7 @@ import { ListItem } from './ListItem';
 const meta = {
   title: 'Componentes/Ítem de lista',
   component: ListItem,
-  args: { entry: es.more.items[1] },
+  args: { entry: es.more.items[0] },
   decorators: [Story => <ul><Story /></ul>],
 } satisfies Meta<typeof ListItem>;
 export default meta;

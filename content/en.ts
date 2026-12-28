@@ -170,13 +170,39 @@ export const en: Content = {
         href: es.more.items[0].href,
       },
       {
+        title: 'Concurrency in Rust',
+        detail: 'A thread pool and two queues, blocking and lock-free. The lock-free one was faster in 20 of 21 runs.',
+        date: '2025',
+      },
+      {
         title: 'Board game engine',
         detail: 'A rules engine in Java that runs four variants of chess and checkers.',
         date: '2023',
-        href: es.more.items[1].href,
+        href: es.more.items[2].href,
+      },
+      {
+        title: 'Bid4Wheels',
+        detail: 'Car auctions in React with Redux Toolkit: the home page, the profile and the auction-won screen.',
+        date: '2023',
+        href: es.more.items[3].href,
       },
       { title: 'PicknDrive', detail: 'A car rental app. I coordinated four developers as PM and QA.', date: '2025' },
       { title: 'WallEats', detail: 'A food app designed as a team in Figma: research, screens and components.', date: '2024' },
+    ],
+  },
+  data: {
+    title: 'Data analysis',
+    items: [
+      {
+        title: 'What if Formula 1 awarded different points?',
+        detail: 'Championships recalculated under three points systems in Power BI, with Senna against Prost in 1988 as the case study.',
+        date: '2024',
+      },
+      {
+        title: 'National Time Use Survey of Argentina',
+        detail: 'Of the young people who neither studied nor worked a job on the survey day, 8 in 10 did unpaid work, mostly at home. With Python and pandas.',
+        date: '2024',
+      },
     ],
   },
   background: {

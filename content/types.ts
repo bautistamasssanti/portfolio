@@ -23,6 +23,7 @@ export type Content = {
   projects: { title: string; readCase: string; back: string; others: string; previous: string; next: string };
   cases: Record<Slug, Case>;
   more: { title: string; items: Entry[] };
+  data: { title: string; items: Entry[] };
   background: { title: string; items: Entry[] };
   certifications: { title: string; items: Entry[] };
   stack: { title: string; items: string[] };
