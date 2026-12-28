@@ -28,7 +28,7 @@ export type Content = {
   background: { title: string; items: Entry[] };
   certifications: { title: string; items: Entry[] };
   stack: { title: string; items: string[] };
-  contact: { title: string; line: string; email: Link; links: Link[]; footer: string; storybook: Link };
+  contact: { email: Link; links: Link[]; footer: string; storybook: Link };
   notFound: { line: string; home: string };
   theme: { open: string; palette: string; mode: string; palettes: Record<Palette, string>; modes: Record<Mode, string> };
 };
