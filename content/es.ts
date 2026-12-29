@@ -65,7 +65,7 @@ export const es: Content = {
           title: 'Qué aprendí',
           body: [
             'Un servicio externo puede cambiar en cualquier momento, así que la app tiene que mostrar algo útil aunque una parte falle.',
-            'Lo próximo es guardar los resultados para no pedirlos siempre de nuevo, y sumar tests automáticos, que hoy no tiene.',
+            'Después sumé una caché con ayuda de Claude Code. Un recorrido por el inicio, una temporada y dos carreras pasó de 28 pedidos a 15, y a ninguno al repetirlo. Lo próximo es ampliar los tests automáticos, que hoy cubren los pedidos de datos y la barra de navegación.',
           ],
         },
       ],

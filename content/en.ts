@@ -66,7 +66,7 @@ export const en: Content = {
           title: 'What I learned',
           body: [
             'An external service can change at any time, so the app has to show something useful even when one part fails.',
-            'Next up is caching the results instead of requesting them every time, and adding automated tests, which it does not have today.',
+            'I later added a cache with help from Claude Code. A tour of the home screen, one season and two races went from 28 requests to 15, and to none when repeated. Next up is extending the automated tests, which today cover the data requests and the navigation bar.',
           ],
         },
       ],
