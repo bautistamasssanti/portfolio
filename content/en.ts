@@ -116,6 +116,55 @@ export const en: Content = {
         },
       ],
     },
+    'calendar-widget': {
+      title: 'Calendar widget',
+      summary: 'A native Android widget that responds to each tap in 11 ms, without leaving the home screen.',
+      tags: es.cases['calendar-widget'].tags,
+      links: [{ label: 'See code', href: es.cases['calendar-widget'].links[0].href }],
+      facts: [
+        { label: 'Role', value: 'Direction, product decisions and testing on the phone' },
+        { label: 'Dates', value: 'Jan 2027' },
+        { label: 'Process', value: 'Coded with Claude Code' },
+        { label: 'Tech', value: 'Kotlin, RemoteViews, CalendarContract, JUnit, GitHub Actions' },
+      ],
+      sections: [
+        {
+          title: 'The problem',
+          body: [
+            'The calendar widget I used opened a full-screen window every time I tapped something, and it did not match the rest of my home screen. I wanted to pick a day, change months and read an event without leaving the widget.',
+          ],
+        },
+        {
+          title: 'The first version was slow',
+          body: [
+            'I built it inside the Claude app. It worked, but every tap felt delayed. We optimized it to draw much less, and that was not enough: each tap had to go through an app I could not change. So I rebuilt it as a native app.',
+          ],
+        },
+        {
+          title: 'Decisions',
+          body: [
+            'The home screen draws the widget from another process, so what matters is how much you send it. Picking a day sends only two cells and the event list. Neighboring months are already in memory.',
+            'The app reads the calendars synced on the phone. It does not use the internet and asks for a single permission, to read them. Creating or editing an event opens Google Calendar.',
+          ],
+        },
+        {
+          title: 'The result',
+          body: [
+            'On my Pixel 9, the median of 50 taps is 11 ms. That runs from the app receiving the tap to sending the change; it does not include the time the screen takes to draw it.',
+          ],
+        },
+        {
+          title: 'What I learned',
+          body: [
+            'To find out where the limit is before optimizing. And that tests are not enough: they all passed, and still, enlarging the widget with a day open made the month disappear. Trying it on an emulator revealed it, and now it has its own test.',
+          ],
+        },
+      ],
+      image: {
+        ...es.cases['calendar-widget'].image!,
+        alt: 'The widget showing January 2027 in Spanish, with dots on days with events and the list for the selected day, where the current event is highlighted.',
+      },
+    },
     portfolio: {
       title: 'This portfolio',
       summary: 'From Figma to code: its own design system, three palettes and a landscape that reacts to scrolling.',

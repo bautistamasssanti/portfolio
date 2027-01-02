@@ -102,10 +102,12 @@ test('las secciones quedan centradas en la barra', async ({ page }) => {
 });
 
 test('las imágenes cargan', async ({ page }) => {
-  await page.goto('/proyectos/motorsport-stats');
-  const image = page.locator('main img');
-  await image.scrollIntoViewIfNeeded();
-  await expect.poll(() => image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+  for (const slug of ['motorsport-stats', 'calendar-widget']) {
+    await page.goto(`/proyectos/${slug}`);
+    const image = page.locator('main img');
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((e: HTMLImageElement) => e.naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 const all = ['/', '/en', ...slugs.flatMap(slug => [`/proyectos/${slug}`, `/en/projects/${slug}`])];
@@ -136,7 +138,7 @@ for (const path of ['/nada', '/proyectos/nada', '/en/projects/nothing'])
     await expect(page.getByRole('link', { name: 'Go to home' })).toBeVisible();
   });
 
-test('el sitemap lista las ocho páginas', async ({ request }) => {
+test('el sitemap lista todas las páginas', async ({ request }) => {
   const xml = await (await request.get('/sitemap.xml')).text();
   expect(xml.match(/<loc>/g)).toHaveLength(all.length);
 });

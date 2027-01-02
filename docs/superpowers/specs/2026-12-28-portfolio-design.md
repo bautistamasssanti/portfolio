@@ -30,7 +30,7 @@ Un link para CVs y formularios que muestre trabajo propio, no solo repos. La pá
 | Storybook | `/storybook` | el mismo |
 | 404 | en los dos idiomas | la misma |
 
-Slugs, iguales en ambos idiomas: `motorsport-stats`, `zelmichat`, `portfolio`.
+Slugs, iguales en ambos idiomas: `motorsport-stats`, `zelmichat`, `calendar-widget`, `portfolio`.
 
 ### Inicio, en orden
 1. **Barra superior** fija. Escritorio: nombre, Proyectos, Experiencia, Contacto, paleta e idioma. Celular: nombre, paleta e idioma.

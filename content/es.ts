@@ -117,6 +117,57 @@ export const es: Content = {
         },
       ],
     },
+    'calendar-widget': {
+      title: 'Widget de calendario',
+      summary: 'Un widget nativo para Android que responde cada toque en 11 ms, sin salir de la pantalla de inicio.',
+      tags: ['Kotlin', 'RemoteViews', 'Material 3'],
+      links: [{ label: 'Ver código', href: 'https://github.com/bautistamasssanti/calendar-widget' }],
+      facts: [
+        { label: 'Rol', value: 'Dirección, decisiones de producto y pruebas en el teléfono' },
+        { label: 'Fechas', value: 'Ene 2027' },
+        { label: 'Proceso', value: 'Programado con Claude Code' },
+        { label: 'Tecnologías', value: 'Kotlin, RemoteViews, CalendarContract, JUnit, GitHub Actions' },
+      ],
+      sections: [
+        {
+          title: 'El problema',
+          body: [
+            'El widget de calendario que usaba abría una ventana a pantalla completa cada vez que tocaba algo, y no combinaba con el resto de mi inicio. Quería elegir un día, cambiar de mes y leer un evento sin salir del widget.',
+          ],
+        },
+        {
+          title: 'La primera versión era lenta',
+          body: [
+            'La hice dentro de la app de Claude. Funcionaba, pero cada toque se sentía demorado. La optimizamos para que dibujara mucho menos, y no alcanzó: cada toque tenía que pasar por una app que yo no podía cambiar. Por eso la rehíce como app nativa.',
+          ],
+        },
+        {
+          title: 'Decisiones',
+          body: [
+            'La pantalla de inicio dibuja el widget desde otro proceso, así que importa cuánto se le manda. Al elegir un día solo viajan dos celdas y la lista de eventos. Los meses vecinos ya están en memoria.',
+            'La app lee los calendarios sincronizados en el teléfono. No usa internet y pide un solo permiso, el de lectura. Para crear o editar un evento abre Google Calendar.',
+          ],
+        },
+        {
+          title: 'El resultado',
+          body: [
+            'En mi Pixel 9, la mediana de 50 toques es de 11 ms. Cuenta desde que la app recibe el toque hasta que envía el cambio; no incluye lo que tarda la pantalla en dibujarlo.',
+          ],
+        },
+        {
+          title: 'Qué aprendí',
+          body: [
+            'Que antes de optimizar conviene saber dónde está el límite. Y que los tests no alcanzan: pasaban todos, y aun así, al agrandar el widget con un día abierto, desaparecía el mes. Apareció al probarlo en un emulador, y ahora tiene su propio test.',
+          ],
+        },
+      ],
+      image: {
+        src: '/shots/calendar-widget.webp',
+        alt: 'El widget con enero de 2027, puntos en los días con eventos y la lista del día elegido, con el evento en curso resaltado.',
+        width: 720,
+        height: 905,
+      },
+    },
     portfolio: {
       title: 'Este portfolio',
       summary: 'Del Figma al código: design system propio, tres paletas y un paisaje que reacciona al scroll.',

@@ -4,13 +4,14 @@ import { cookie } from '@/lib/shapes';
 import css from './Cover.module.css';
 
 const shape = cookie(3.5);
+const shots: Partial<Record<Slug, number>> = { 'motorsport-stats': 742, 'calendar-widget': 905 };
 
 /** Imagen decorativa de la tarjeta: el texto de al lado ya dice lo importante. */
 export function Cover({ slug }: { slug: Slug }) {
-  if (slug === 'motorsport-stats')
+  if (shots[slug])
     return (
       <div className={css.cover}>
-        <img className={css.phone} src="/shots/motorsport-stats.webp" alt="" width={720} height={742} loading="lazy" />
+        <img className={css.phone} src={`/shots/${slug}.webp`} alt="" width={720} height={shots[slug]} loading="lazy" />
       </div>
     );
   if (slug === 'zelmichat')

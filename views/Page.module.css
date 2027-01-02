@@ -29,13 +29,10 @@
 
 @media (min-width: 700px) {
   .cards { grid-template-columns: 1fr 1fr; }
-  .cards > :first-child { grid-column: 1 / -1; }
   .contact { padding-inline: var(--space-12); }
   .contact h2 { font: var(--type-display-l); }
 }
 @media (min-width: 1100px) {
   .sheet { gap: var(--space-24); padding-bottom: var(--space-24); }
-  .cards { grid-template-columns: repeat(3, 1fr); }
-  .cards > :first-child { grid-column: auto; }
   .contact { padding-inline: var(--space-16); }
 }
